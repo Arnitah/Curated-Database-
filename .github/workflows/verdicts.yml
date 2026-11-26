@@ -28,7 +28,7 @@ jobs:
           node-version: 20
       - name: Install Playwright
         run: |
-          npm install --no-save playwright@1.49.1
+          npm install --no-save playwright@1.55.1
           npx playwright install --with-deps chromium
       - name: Check verdicts (pull request)
         if: github.event_name == 'pull_request'
