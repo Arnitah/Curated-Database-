@@ -22,6 +22,7 @@ export async function createClayArtifactHostShim({
   eventTarget = globalThis.window || null,
   visibilityTarget = globalThis.document || null,
   pollIntervalMs = 30_000,
+  onDiagnostic = null,
   onIdentityChange = null
 } = {}) {
   if (!auth
@@ -42,13 +43,15 @@ export async function createClayArtifactHostShim({
   const records = createClayPagesRecordsAdapter({
     baseUrl,
     getAccessToken: auth.getAccessToken,
-    fetchImpl
+    fetchImpl,
+    onDiagnostic
   });
   const db = createClayLegacyDocumentBridge(records, {
     userId,
     eventTarget,
     visibilityTarget,
-    pollIntervalMs
+    pollIntervalMs,
+    onDiagnostic
   });
   const user = Object.freeze({ id: async () => userId });
 
