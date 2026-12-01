@@ -70,6 +70,7 @@ export function createClayLegacyDocumentBridge(records, {
   eventTarget = null,
   visibilityTarget = null,
   pollIntervalMs = 30_000,
+  onDiagnostic = null,
   setIntervalFn = globalThis.setInterval,
   clearIntervalFn = globalThis.clearInterval
 } = {}) {
@@ -78,6 +79,10 @@ export function createClayLegacyDocumentBridge(records, {
     fail('A valid signed-in Clay user id is required', 'CLAY_SYNC_AUTH_REQUIRED');
   }
 
+  const diagnose = (event) => {
+    if (typeof onDiagnostic !== 'function') return;
+    try { onDiagnostic(Object.freeze(event)); } catch { /* diagnostics must never break sync */ }
+  };
   const expectedPath = 'data/users/' + userId;
   const subscriptions = new Set();
   let pollHandle = null;
@@ -101,7 +106,9 @@ export function createClayLegacyDocumentBridge(records, {
     if (subscription.inFlight) return;
     subscription.inFlight = true;
     try {
+      diagnose({ phase: 'snapshot_read_started', collection: subscription.collection });
       const { snapshot, record } = await readDocument(subscription.collection);
+      diagnose({ phase: 'snapshot_read_succeeded', collection: subscription.collection, generation: snapshot.generation, revision: snapshot.revision });
       const changed = force
         || subscription.lastGeneration !== snapshot.generation
         || subscription.lastRevision !== snapshot.revision;
@@ -115,6 +122,7 @@ export function createClayLegacyDocumentBridge(records, {
         }
       }
     } catch (error) {
+      diagnose({ phase: 'snapshot_read_failed', collection: subscription.collection, code: error?.code || 'CLAY_SYNC_READ_ERROR', status: Number.isInteger(error?.status) ? error.status : null });
       notifyError(subscription, error);
     } finally {
       subscription.inFlight = false;
