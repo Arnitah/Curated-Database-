@@ -6064,7 +6064,7 @@
   ]
  },
  "yogurt": {
-  "listings": 3,
+  "listings": 2,
   "suppliers": [
    "formulator_sample_shop"
   ],
@@ -6072,16 +6072,16 @@
    1,
    10
   ],
-  "use_n": 3,
+  "use_n": 2,
   "ph": [
-   3.5,
+   4,
    7
   ],
   "shelf_months": 12,
   "links": [
    {
     "s": "formulator_sample_shop",
-    "u": "https://formulatorsampleshop.com/products/fss-yogurt-dermal-respiratory-factor-pf-lower-price"
+    "u": "https://formulatorsampleshop.com/products/fss-yogurt-extract-ef"
    }
   ]
  },
