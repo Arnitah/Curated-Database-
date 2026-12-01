@@ -89,7 +89,15 @@ export function createClayLegacyDocumentBridge(records, {
   let started = false;
 
   async function readDocument(collection) {
-    const snapshot = await records.readCollection(collection);
+    diagnose({ phase: 'snapshot_read_started', collection });
+    let snapshot;
+    try {
+      snapshot = await records.readCollection(collection);
+      diagnose({ phase: 'snapshot_read_succeeded', collection, generation: snapshot.generation, revision: snapshot.revision });
+    } catch (error) {
+      diagnose({ phase: 'snapshot_read_failed', collection, code: error?.code || 'CLAY_SYNC_READ_ERROR', status: Number.isInteger(error?.status) ? error.status : null });
+      throw error;
+    }
     const record = snapshot.records.find(item =>
       item.id === STATE_RECORD_ID && item.generation === snapshot.generation
     ) || null;
@@ -106,9 +114,7 @@ export function createClayLegacyDocumentBridge(records, {
     if (subscription.inFlight) return;
     subscription.inFlight = true;
     try {
-      diagnose({ phase: 'snapshot_read_started', collection: subscription.collection });
       const { snapshot, record } = await readDocument(subscription.collection);
-      diagnose({ phase: 'snapshot_read_succeeded', collection: subscription.collection, generation: snapshot.generation, revision: snapshot.revision });
       const changed = force
         || subscription.lastGeneration !== snapshot.generation
         || subscription.lastRevision !== snapshot.revision;
@@ -122,7 +128,6 @@ export function createClayLegacyDocumentBridge(records, {
         }
       }
     } catch (error) {
-      diagnose({ phase: 'snapshot_read_failed', collection: subscription.collection, code: error?.code || 'CLAY_SYNC_READ_ERROR', status: Number.isInteger(error?.status) ? error.status : null });
       notifyError(subscription, error);
     } finally {
       subscription.inFlight = false;
