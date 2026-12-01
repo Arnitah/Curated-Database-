@@ -1,9 +1,9 @@
 {
- "checked": "2026-11-24",
+ "checked": "2026-12-01",
  "summary": {
-  "pass": 163,
-  "blocked": 12,
-  "fail": 3
+  "pass": 157,
+  "blocked": 17,
+  "fail": 4
  },
  "houses": {
   "parfum-satori": {
@@ -177,9 +177,9 @@
    "price": "fail 404"
   },
   "natura": {
-   "site": "pass",
-   "sig": "pass",
-   "price": "pass"
+   "site": "fail ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE",
+   "sig": "fail ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE",
+   "price": "fail ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE"
   },
   "zoologist": {
    "site": "pass",
@@ -202,9 +202,9 @@
    "price": "pass"
   },
   "borom": {
-   "site": "pass",
+   "site": "blocked",
    "sig": "pass",
-   "price": "pass"
+   "price": "blocked"
   },
   "reunrom": {
    "site": "pass",
@@ -702,14 +702,14 @@
    "price": "pass"
   },
   "cozy-khamreya": {
-   "site": "pass",
-   "sig": "pass",
-   "price": "pass"
+   "site": "blocked",
+   "sig": "blocked",
+   "price": "blocked"
   },
   "asateer": {
-   "site": "pass",
-   "sig": "pass",
-   "price": "pass"
+   "site": "blocked",
+   "sig": "blocked",
+   "price": "blocked"
   },
   "libroaria": {
    "site": "pass",
@@ -738,8 +738,8 @@
   },
   "chujian": {
    "site": "pass",
-   "sig": "pass",
-   "price": "pass"
+   "sig": "blocked",
+   "price": "blocked"
   },
   "the-body-tale": {
    "site": "pass",
@@ -762,9 +762,9 @@
    "price": "pass"
   },
   "gerimist": {
-   "site": "pass",
-   "sig": "pass",
-   "price": "pass"
+   "site": "blocked",
+   "sig": "blocked",
+   "price": "blocked"
   },
   "belnu": {
    "site": "pass",
