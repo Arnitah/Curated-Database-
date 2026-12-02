@@ -2163,9 +2163,10 @@
   ]
  },
  "geogard": {
-  "listings": 4,
+  "listings": 5,
   "suppliers": [
    "aromantic",
+   "formulator_sample_shop",
    "lotioncrafter",
    "windy_point"
   ],
@@ -2173,23 +2174,24 @@
    0.5,
    1
   ],
-  "use_n": 3,
+  "use_n": 4,
   "ph": [
    3,
    12
   ],
+  "shelf_months": 12,
   "links": [
    {
     "s": "aromantic",
     "u": "https://aromantic.co.uk/products/preservative-12"
    },
    {
-    "s": "lotioncrafter",
-    "u": "https://lotioncrafter.com/products/euxyl-k-900"
+    "s": "formulator_sample_shop",
+    "u": "https://formulatorsampleshop.com/products/geogard-ultra-powder"
    },
    {
-    "s": "windy_point",
-    "u": "https://windypointsoap.com/products/ehb-900-preservative"
+    "s": "lotioncrafter",
+    "u": "https://lotioncrafter.com/products/euxyl-k-900"
    }
   ]
  },
@@ -2700,16 +2702,16 @@
   ]
  },
  "hydrosol": {
-  "listings": 14,
+  "listings": 15,
   "suppliers": [
    "formulator_sample_shop",
    "lotioncrafter"
   ],
   "use_pct": [
-   3,
+   1,
    100
   ],
-  "use_n": 13,
+  "use_n": 14,
   "ph": [
    2.5,
    5
@@ -6064,7 +6066,7 @@
   ]
  },
  "yogurt": {
-  "listings": 2,
+  "listings": 3,
   "suppliers": [
    "formulator_sample_shop"
   ],
@@ -6072,16 +6074,16 @@
    1,
    10
   ],
-  "use_n": 2,
+  "use_n": 3,
   "ph": [
-   4,
+   3.5,
    7
   ],
   "shelf_months": 12,
   "links": [
    {
     "s": "formulator_sample_shop",
-    "u": "https://formulatorsampleshop.com/products/fss-yogurt-extract-ef"
+    "u": "https://formulatorsampleshop.com/products/fss-yogurt-dermal-respiratory-factor-pf-lower-price"
    }
   ]
  },
