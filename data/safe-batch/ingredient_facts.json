@@ -5934,16 +5934,16 @@
   ]
  },
  "wheatprotein": {
-  "listings": 3,
+  "listings": 4,
   "suppliers": [
    "formulator_sample_shop",
    "lotioncrafter"
   ],
   "use_pct": [
-   2,
+   1.5,
    5
   ],
-  "use_n": 3,
+  "use_n": 4,
   "ph": [
    2,
    10
