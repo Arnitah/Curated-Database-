@@ -2670,7 +2670,7 @@
   ]
  },
  "hyaluronic": {
-  "listings": 8,
+  "listings": 7,
   "suppliers": [
    "aromantic",
    "formulator_sample_shop",
@@ -2678,9 +2678,9 @@
   ],
   "use_pct": [
    0.01,
-   1.5
+   1
   ],
-  "use_n": 8,
+  "use_n": 7,
   "ph": [
    4,
    7
