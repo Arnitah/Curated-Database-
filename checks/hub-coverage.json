@@ -1,155 +1,155 @@
 {
- "built_at": "2026-12-08T22:27:52.820Z",
+ "built_at": "2026-12-10T01:33:49.224Z",
  "note": "Most common ingredients in hub products that Clay's checker and Safe Batch do not explain yet (fillers removed). Work from the top.",
  "explained_in_safe_batch": 291,
  "queue": [
   {
    "ingredient": "tocopheryl acetate",
-   "products": 2821
+   "products": 2835
   },
   {
    "ingredient": "caprylyl glycol",
-   "products": 2349
+   "products": 2357
   },
   {
    "ingredient": "butyrospermum parkii butter",
-   "products": 1897
+   "products": 1907
   },
   {
    "ingredient": "helianthus annuus seed oil",
-   "products": 1808
+   "products": 1815
   },
   {
    "ingredient": "citral",
-   "products": 1558
+   "products": 1568
   },
   {
    "ingredient": "alpha-isomethyl ionone",
-   "products": 1535
+   "products": 1548
   },
   {
    "ingredient": "glycol distearate",
-   "products": 1472
+   "products": 1479
   },
   {
    "ingredient": "guar hydroxypropyltrimonium chloride",
-   "products": 1304
+   "products": 1313
   },
   {
    "ingredient": "bht",
-   "products": 1250
+   "products": 1255
   },
   {
    "ingredient": "cocos nucifera oil",
-   "products": 1170
+   "products": 1180
   },
   {
    "ingredient": "glyceryl oleate",
-   "products": 999
+   "products": 1001
   },
   {
    "ingredient": "methylisothiazolinone",
-   "products": 975
+   "products": 978
   },
   {
    "ingredient": "benzoic acid",
-   "products": 910
+   "products": 913
   },
   {
    "ingredient": "prunus amygdalus dulcis oil",
-   "products": 854
+   "products": 859
   },
   {
    "ingredient": "methylchloroisothiazolinone",
-   "products": 846
+   "products": 849
   },
   {
    "ingredient": "propane",
-   "products": 843
+   "products": 845
   },
   {
    "ingredient": "c12-15 alkyl benzoate",
-   "products": 834
+   "products": 838
   },
   {
    "ingredient": "butane",
+   "products": 833
+  },
+  {
+   "ingredient": "benzyl benzoate",
    "products": 831
   },
   {
    "ingredient": "octyldodecanol",
-   "products": 826
-  },
-  {
-   "ingredient": "benzyl benzoate",
-   "products": 824
+   "products": 830
   },
   {
    "ingredient": "isobutane",
-   "products": 823
+   "products": 825
   },
   {
    "ingredient": "palmitic acid",
-   "products": 805
+   "products": 808
   },
   {
    "ingredient": "cocamide mea",
-   "products": 780
+   "products": 785
   },
   {
    "ingredient": "polyquaternium-7",
-   "products": 777
+   "products": 784
   },
   {
    "ingredient": "hydroxycitronellal",
-   "products": 772
+   "products": 780
   },
   {
    "ingredient": "paraffinum liquidum",
-   "products": 771
+   "products": 778
   },
   {
    "ingredient": "acrylates/c10-30 alkyl acrylate crosspolymer",
-   "products": 764
+   "products": 772
   },
   {
    "ingredient": "polyquaternium-10",
-   "products": 756
+   "products": 764
   },
   {
    "ingredient": "cetrimonium chloride",
-   "products": 737
+   "products": 748
   },
   {
    "ingredient": "cyclopentasiloxane",
-   "products": 734
+   "products": 741
   },
   {
    "ingredient": "simmondsia chinensis seed oil",
-   "products": 729
+   "products": 730
   },
   {
    "ingredient": "butyl methoxydibenzoylmethane",
-   "products": 671
+   "products": 674
   },
   {
    "ingredient": "disteardimonium hectorite",
-   "products": 638
+   "products": 642
   },
   {
    "ingredient": "acrylates copolymer",
-   "products": 633
+   "products": 637
   },
   {
    "ingredient": "hydroxyacetophenone",
-   "products": 615
+   "products": 621
   },
   {
    "ingredient": "tetrasodium glutamate diacetate",
-   "products": 607
+   "products": 609
   },
   {
    "ingredient": "ethylhexyl salicylate",
-   "products": 606
+   "products": 607
   },
   {
    "ingredient": "olea europaea fruit oil",
@@ -157,27 +157,27 @@
   },
   {
    "ingredient": "dipropylene glycol",
-   "products": 586
+   "products": 592
   },
   {
    "ingredient": "hydroxyethylcellulose",
-   "products": 583
+   "products": 586
   },
   {
    "ingredient": "tetramethyl acetyloctahydronaphthalenes",
-   "products": 561
+   "products": 562
   },
   {
    "ingredient": "glycine soja oil",
-   "products": 558
-  },
-  {
-   "ingredient": "linalyl acetate",
-   "products": 557
+   "products": 561
   },
   {
    "ingredient": "persea gratissima oil",
-   "products": 555
+   "products": 556
+  },
+  {
+   "ingredient": "linalyl acetate",
+   "products": 556
   },
   {
    "ingredient": "ascorbyl palmitate",
@@ -185,11 +185,11 @@
   },
   {
    "ingredient": "betaine",
-   "products": 521
+   "products": 525
   },
   {
    "ingredient": "dehydroacetic acid",
-   "products": 521
+   "products": 525
   },
   {
    "ingredient": "ceteareth-20",
@@ -201,39 +201,39 @@
   },
   {
    "ingredient": "maltodextrin",
-   "products": 482
+   "products": 481
+  },
+  {
+   "ingredient": "ricinus communis seed oil",
+   "products": 478
   },
   {
    "ingredient": "cellulose gum",
    "products": 475
   },
   {
-   "ingredient": "ricinus communis seed oil",
-   "products": 472
-  },
-  {
    "ingredient": "propylene carbonate",
-   "products": 458
+   "products": 460
   },
   {
    "ingredient": "aroma",
+   "products": 453
+  },
+  {
+   "ingredient": "pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate",
    "products": 452
   },
   {
    "ingredient": "glyceryl stearate citrate",
-   "products": 451
+   "products": 452
   },
   {
    "ingredient": "cera alba",
    "products": 450
   },
   {
-   "ingredient": "pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate",
-   "products": 450
-  },
-  {
    "ingredient": "styrene/acrylates copolymer",
-   "products": 446
+   "products": 449
   },
   {
    "ingredient": "chamomilla recutita flower extract",
@@ -241,143 +241,143 @@
   },
   {
    "ingredient": "hexylene glycol",
-   "products": 439
+   "products": 441
   },
   {
    "ingredient": "arginine",
-   "products": 439
+   "products": 441
   },
   {
    "ingredient": "triethyl citrate",
-   "products": 437
+   "products": 439
   },
   {
    "ingredient": "laureth-4",
-   "products": 435
+   "products": 437
   },
   {
    "ingredient": "hydrogenated palm glycerides citrate",
-   "products": 422
+   "products": 425
   },
   {
    "ingredient": "potassium hydroxide",
-   "products": 421
+   "products": 422
   },
   {
    "ingredient": "ethylhexyl methoxycinnamate",
-   "products": 415
+   "products": 416
   },
   {
    "ingredient": "glyceryl stearate se",
-   "products": 413
+   "products": 416
   },
   {
    "ingredient": "glyceryl caprylate",
-   "products": 409
+   "products": 413
   },
   {
    "ingredient": "sodium salicylate",
-   "products": 409
+   "products": 412
   },
   {
    "ingredient": "ethylhexyl triazone",
-   "products": 405
-  },
-  {
-   "ingredient": "dicaprylyl carbonate",
-   "products": 399
+   "products": 408
   },
   {
    "ingredient": "chlorphenesin",
-   "products": 398
+   "products": 402
+  },
+  {
+   "ingredient": "dicaprylyl carbonate",
+   "products": 402
+  },
+  {
+   "ingredient": "coco-betaine",
+   "products": 394
   },
   {
    "ingredient": "magnesium sulfate",
    "products": 393
   },
   {
-   "ingredient": "coco-betaine",
-   "products": 392
+   "ingredient": "tin oxide",
+   "products": 391
   },
   {
    "ingredient": "citrus aurantium peel oil",
    "products": 389
   },
   {
-   "ingredient": "tin oxide",
-   "products": 386
-  },
-  {
    "ingredient": "aluminum hydroxide",
-   "products": 383
+   "products": 384
   },
   {
    "ingredient": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
-   "products": 379
+   "products": 380
+  },
+  {
+   "ingredient": "ethylhexyl palmitate",
+   "products": 377
   },
   {
    "ingredient": "sorbic acid",
-   "products": 374
+   "products": 376
   },
   {
    "ingredient": "stearamidopropyl dimethylamine",
    "products": 373
   },
   {
-   "ingredient": "ethylhexyl palmitate",
-   "products": 372
-  },
-  {
    "ingredient": "hydrated silica",
    "products": 371
+  },
+  {
+   "ingredient": "isododecane",
+   "products": 361
+  },
+  {
+   "ingredient": "lauric acid",
+   "products": 360
   },
   {
    "ingredient": "theobroma cacao seed butter",
    "products": 359
   },
   {
-   "ingredient": "lauric acid",
-   "products": 359
-  },
-  {
-   "ingredient": "isododecane",
-   "products": 357
-  },
-  {
    "ingredient": "sodium gluconate",
-   "products": 354
+   "products": 355
   },
   {
    "ingredient": "vanillin",
-   "products": 350
-  },
-  {
-   "ingredient": "sodium xylenesulfonate",
-   "products": 349
+   "products": 352
   },
   {
    "ingredient": "magnesium nitrate",
-   "products": 349
+   "products": 351
+  },
+  {
+   "ingredient": "sodium xylenesulfonate",
+   "products": 350
   },
   {
    "ingredient": "potassium cetyl phosphate",
-   "products": 347
+   "products": 348
   },
   {
    "ingredient": "dicaprylyl ether",
-   "products": 344
+   "products": 347
   },
   {
    "ingredient": "glycine",
-   "products": 332
+   "products": 334
   },
   {
    "ingredient": "sodium stearoyl glutamate",
-   "products": 326
+   "products": 327
   },
   {
    "ingredient": "dmdm hydantoin",
-   "products": 320
+   "products": 325
   },
   {
    "ingredient": "trisodium ethylenediamine disuccinate",
@@ -385,19 +385,19 @@
   },
   {
    "ingredient": "alumina",
-   "products": 312
+   "products": 313
   },
   {
    "ingredient": "rosmarinus officinalis leaf extract",
-   "products": 307
+   "products": 309
+  },
+  {
+   "ingredient": "sodium levulinate",
+   "products": 305
   },
   {
    "ingredient": "sodium saccharin",
    "products": 304
-  },
-  {
-   "ingredient": "sodium levulinate",
-   "products": 303
   },
   {
    "ingredient": "octocrylene",
@@ -408,16 +408,16 @@
    "products": 300
   },
   {
+   "ingredient": "trimethylsiloxysilicate",
+   "products": 300
+  },
+  {
    "ingredient": "sodium palmate",
    "products": 298
   },
   {
-   "ingredient": "trimethylsiloxysilicate",
-   "products": 298
-  },
-  {
    "ingredient": "sodium polyacrylate",
-   "products": 295
+   "products": 297
   },
   {
    "ingredient": "paraffin",
@@ -425,18 +425,22 @@
   },
   {
    "ingredient": "cera microcristallina",
+   "products": 286
+  },
+  {
+   "ingredient": "diethylamino hydroxybenzoyl hexyl benzoate",
    "products": 285
   },
   {
    "ingredient": "sodium phytate",
-   "products": 283
+   "products": 284
   },
   {
    "ingredient": "piroctone olamine",
    "products": 283
   },
   {
-   "ingredient": "diethylamino hydroxybenzoyl hexyl benzoate",
+   "ingredient": "isohexadecane",
    "products": 282
   },
   {
@@ -444,32 +448,28 @@
    "products": 281
   },
   {
-   "ingredient": "isohexadecane",
-   "products": 281
-  },
-  {
    "ingredient": "terpineol",
-   "products": 276
+   "products": 278
   },
   {
    "ingredient": "steareth-2",
-   "products": 276
+   "products": 277
   },
   {
    "ingredient": "amyl cinnamal",
    "products": 275
   },
   {
-   "ingredient": "pinene",
-   "products": 273
+   "ingredient": "histidine",
+   "products": 274
   },
   {
-   "ingredient": "histidine",
-   "products": 272
+   "ingredient": "pinene",
+   "products": 274
   },
   {
    "ingredient": "myristic acid",
-   "products": 270
+   "products": 271
   },
   {
    "ingredient": "phenylbenzimidazole sulfonic acid",
@@ -477,11 +477,15 @@
   },
   {
    "ingredient": "disodium cocoamphodiacetate",
-   "products": 264
+   "products": 265
   },
   {
    "ingredient": "cetyl palmitate",
-   "products": 263
+   "products": 264
+  },
+  {
+   "ingredient": "perfume",
+   "products": 261
   },
   {
    "ingredient": "phosphoric acid",
@@ -489,14 +493,18 @@
   },
   {
    "ingredient": "aminomethyl propanol",
-   "products": 258
+   "products": 259
   },
   {
-   "ingredient": "synthetic wax",
-   "products": 257
+   "ingredient": "triethoxycaprylylsilane",
+   "products": 259
   },
   {
    "ingredient": "sodium c14-16 olefin sulfonate",
+   "products": 259
+  },
+  {
+   "ingredient": "synthetic wax",
    "products": 257
   },
   {
@@ -504,44 +512,36 @@
    "products": 256
   },
   {
-   "ingredient": "triethoxycaprylylsilane",
-   "products": 253
-  },
-  {
    "ingredient": "trisodium edta",
-   "products": 253
+   "products": 254
   },
   {
    "ingredient": "vitis vinifera seed oil",
    "products": 253
   },
   {
-   "ingredient": "perfume",
-   "products": 252
-  },
-  {
    "ingredient": "ppg-14 butyl ether",
-   "products": 249
+   "products": 252
   },
   {
    "ingredient": "caprylyl/capryl glucoside",
    "products": 249
   },
   {
-   "ingredient": "copernicia cerifera cera",
-   "products": 248
+   "ingredient": "sodium cocoyl glutamate",
+   "products": 247
   },
   {
-   "ingredient": "sodium cocoyl glutamate",
-   "products": 246
+   "ingredient": "copernicia cerifera cera",
+   "products": 247
   },
   {
    "ingredient": "zea mays starch",
-   "products": 245
+   "products": 246
   },
   {
    "ingredient": "silica dimethyl silylate",
-   "products": 240
+   "products": 241
   },
   {
    "ingredient": "benzophenone-4",
@@ -552,12 +552,12 @@
    "products": 236
   },
   {
-   "ingredient": "sorbitan isostearate",
+   "ingredient": "polyethylene",
    "products": 232
   },
   {
-   "ingredient": "polyethylene",
-   "products": 231
+   "ingredient": "sorbitan isostearate",
+   "products": 232
   },
   {
    "ingredient": "tetrasodium etidronate",
@@ -569,23 +569,23 @@
   },
   {
    "ingredient": "sodium stearate",
-   "products": 226
+   "products": 227
   },
   {
    "ingredient": "hydroxypropyl guar hydroxypropyltrimonium chloride",
    "products": 226
   },
   {
-   "ingredient": "dibutyl adipate",
-   "products": 225
+   "ingredient": "hydrogenated polyisobutene",
+   "products": 224
   },
   {
-   "ingredient": "hydrogenated polyisobutene",
-   "products": 223
+   "ingredient": "dibutyl adipate",
+   "products": 224
   },
   {
    "ingredient": "sodium coco-sulfate",
-   "products": 222
+   "products": 223
   },
   {
    "ingredient": "hexamethylindanopyran",
@@ -593,15 +593,15 @@
   },
   {
    "ingredient": "myristyl myristate",
+   "products": 220
+  },
+  {
+   "ingredient": "cocamide dea",
    "products": 219
   },
   {
-   "ingredient": "prunus armeniaca kernel oil",
-   "products": 216
-  },
-  {
    "ingredient": "sodium methyl cocoyl taurate",
-   "products": 216
+   "products": 217
   }
  ]
 }
