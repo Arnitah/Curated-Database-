@@ -1,23 +1,23 @@
 {
- "built_at": "2026-12-10T01:33:46.212Z",
- "hub_run": "2026-12-10T00:07:32+00:00",
- "products": 20507,
+ "built_at": "2026-12-11T04:29:14.684Z",
+ "hub_run": "2026-12-11T02:38:56+00:00",
+ "products": 20649,
  "shards": 42,
  "by_category": {
   "baby": 241,
-  "body": 3494,
-  "deodorant": 1090,
-  "face": 2207,
-  "fragrance": 508,
-  "hair": 3523,
-  "makeup": 1011,
-  "other": 7632,
-  "sun_care": 801
+  "body": 3527,
+  "deodorant": 1105,
+  "face": 2215,
+  "fragrance": 513,
+  "hair": 3551,
+  "makeup": 1012,
+  "other": 7680,
+  "sun_care": 805
  },
  "by_source": {
   "added": 2,
   "cosrx": 94,
-  "open_beauty_facts": 20349,
+  "open_beauty_facts": 20491,
   "round_lab": 62
  }
 }
