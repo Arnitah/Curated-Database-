@@ -2916,16 +2916,18 @@ document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.targe
     const user=window.claude&&window.claude.use?await window.claude.use('user'):null;
     const uid=user?await user.id():null;
     if(!db||!uid){ CSYNC.status='local'; return; }
-    CSYNC.db=db; CSYNC.uid=uid; CSYNC.status='synced';
+    CSYNC.db=db; CSYNC.uid=uid; CSYNC.status='connecting';
     let changed=false;
     for(const k of Object.keys(CS_GET)){
       try{
         const snap=await csRef(k).get();
+        CSYNC.status='synced';
+        console.info('[Clay sync diagnostic]',{phase:'initial_collection_read_succeeded',collection:k,generation:snap.generation,revision:snap.revision});
         const remote=snap.exists?snap.data():null, lt=CSYNC.ts[k]||0;
         const localData=CS_GET[k](), localHas=csHasContent(k,localData), localEmptyIntent=!localHas&&csHasEmptyIntent(k);
         const localAuthoritative=localHas||localEmptyIntent, remoteHas=!!(remote&&(csHasContent(k,remote.data)||remote.cleared===true));
         if(remoteHas&&(!localAuthoritative||(remote.at||0)>lt)){ CS_SET[k](remote.data); csClearEmptyIntent(k); csStamp(k,remote.at||Date.now()); changed=true; }
-        else if(localAuthoritative&&(lt||(!remoteHas&&k!=='clay-prefs'))){ claySyncPush(k); }
+        else if(localAuthoritative){ console.info('[Clay sync diagnostic]',{phase:'initial_upload_deferred',collection:k,reason:'read_only_boot'}); }
         csRef(k).onSnapshot(sn=>{
           const r=sn.exists?sn.data():null, localNow=CS_GET[k]();
           if(!r) return;
@@ -2934,11 +2936,11 @@ document.addEventListener('toggle',e=>{ if(e.target&&e.target.classList&&e.targe
           if(remoteNowHas&&(!localNowAuthoritative||(r.at||0)>(CSYNC.ts[k]||0))){ CS_SET[k](r.data); csClearEmptyIntent(k); csStamp(k,r.at||Date.now()); try{ render(); }catch(e){}; return; }
           if(!remoteNowHas&&localNowAuthoritative) return;
         },()=>{});
-      }catch(e){ CSYNC.status='error'; }
+      }catch(e){ CSYNC.status='error'; console.info('[Clay sync diagnostic]',{phase:'initial_collection_read_failed',collection:k,code:e&&e.code||'CLAY_SYNC_READ_ERROR',status:Number.isInteger(e&&e.status)?e.status:null}); }
     }
     if(changed) try{ render(); }catch(e){}
     else try{ render(); }catch(e){}
-  }catch(e){ CSYNC.status='local'; }
+  }catch(e){ CSYNC.status='error'; console.info('[Clay sync diagnostic]',{phase:'initial_sync_boot_failed',code:e&&e.code||'CLAY_SYNC_BOOT_ERROR'}); }
 })();
 
 </script>
