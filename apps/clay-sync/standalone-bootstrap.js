@@ -17,7 +17,8 @@ export async function bootstrapClayStandalone({
   hostGlobal = globalThis,
   callbackURL = '/',
   loadApp,
-  pollIntervalMs = 30_000
+  pollIntervalMs = 30_000,
+  onDiagnostic = null
 } = {}) {
   if (typeof loadApp !== 'function') {
     throw new TypeError('A deferred Clay app loader is required');
@@ -43,6 +44,7 @@ export async function bootstrapClayStandalone({
     eventTarget: hostGlobal.window || hostGlobal,
     visibilityTarget: hostGlobal.document || null,
     pollIntervalMs,
+    onDiagnostic,
     onIdentityChange: () => hostGlobal.location?.reload?.()
   });
 

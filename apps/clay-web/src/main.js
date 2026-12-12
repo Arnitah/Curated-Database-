@@ -64,6 +64,7 @@ async function start() {
       fetchImpl: window.fetch.bind(window),
       hostGlobal: window,
       callbackURL: window.location.origin + window.location.pathname,
+      onDiagnostic: event => console.info('[Clay sync diagnostic]', event),
       loadApp: async () => {
         await import('./clay-app.js');
       }
@@ -78,14 +79,15 @@ async function start() {
       renderSignIn();
       root.querySelector('[data-sign-in]').addEventListener('submit', async event => {
         event.preventDefault();
+        const form = event.currentTarget;
         const submit = root.querySelector('button[type="submit"]');
         submit.disabled = true;
         showMessage('Sending your secure sign-in link…');
         try {
-          const email = new FormData(event.currentTarget).get('email');
+          const email = new FormData(form).get('email');
           await result.requestEmailSignIn(email);
           showMessage('If this email belongs to an existing Clay account, a sign-in link is on its way.');
-          event.currentTarget.reset();
+          form.reset();
         } catch (error) {
           showMessage(error?.message || 'We could not send the link. Please try again.', true);
         } finally {

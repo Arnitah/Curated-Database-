@@ -44,15 +44,27 @@ function makeHttpError(status, payload) {
 export function createClayPagesRecordsAdapter({
   baseUrl = '/api/clay/sync',
   getAccessToken,
-  fetchImpl = globalThis.fetch
+  fetchImpl = globalThis.fetch,
+  onDiagnostic = null
 } = {}) {
   if (typeof getAccessToken !== 'function') fail('A Managed Auth token getter is required');
   if (typeof fetchImpl !== 'function') fail('A fetch implementation is required');
   if (typeof baseUrl !== 'string' || !baseUrl.trim()) fail('A sync API base URL is required');
   const base = baseUrl.replace(/\/$/, '');
+  const diagnose = (event) => {
+    if (typeof onDiagnostic !== 'function') return;
+    try { onDiagnostic(Object.freeze(event)); } catch { /* diagnostics must never break sync */ }
+  };
 
   async function request(path, method = 'GET', body) {
-    const token = await getAccessToken();
+    let token;
+    try {
+      token = await getAccessToken();
+      diagnose({ phase: 'token_ready', method, route: 'collection_sync' });
+    } catch (error) {
+      diagnose({ phase: 'token_failed', method, code: error?.code || 'CLAY_SYNC_TOKEN_ERROR' });
+      throw error;
+    }
     if (typeof token !== 'string' || !token.trim()) {
       fail('A signed-in user JWT is required', 'CLAY_SYNC_AUTH_REQUIRED');
     }
@@ -68,16 +80,22 @@ export function createClayPagesRecordsAdapter({
     try {
       response = await fetchImpl(base + path, init);
     } catch {
+      diagnose({ phase: 'fetch_failed', method, code: 'CLAY_SYNC_NETWORK_ERROR' });
       fail('Clay sync API is unreachable', 'CLAY_SYNC_NETWORK_ERROR');
     }
 
+    diagnose({ phase: 'response_received', method, status: response.status });
     let payload;
     try {
       payload = await response.json();
     } catch {
       fail('Clay sync API returned invalid JSON', 'CLAY_SYNC_PROTOCOL_ERROR');
     }
-    if (!response.ok) throw makeHttpError(response.status, payload);
+    if (!response.ok) {
+      diagnose({ phase: 'response_rejected', method, status: response.status, code: response.status === 401 ? 'CLAY_SYNC_AUTH_REQUIRED' : response.status >= 500 ? 'CLAY_SYNC_SERVER_ERROR' : 'CLAY_SYNC_REQUEST_ERROR' });
+      throw makeHttpError(response.status, payload);
+    }
+    diagnose({ phase: 'request_succeeded', method, status: response.status });
     return payload;
   }
 
