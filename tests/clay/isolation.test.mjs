@@ -28,7 +28,7 @@ test('[invariant] another user’s documents are never read, written or shown', 
   assert.equal(JSON.stringify(await h.mp()).includes(marker), false);
   const all = await h.page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
   assert.equal(all.includes(marker), false);
-  assert.equal(JSON.stringify(await h.store()).includes('test-user-a/') && (await h.store())['data/users/test-user-b/clay-products'].data[0].n === marker, true, 'other user’s document untouched');
+  assert.equal((await h.store())['data/users/test-user-b/clay-products'].data[0].n, marker, 'other user’s document untouched');
   await h.close();
 });
 

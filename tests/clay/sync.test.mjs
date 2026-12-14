@@ -46,18 +46,20 @@ test('[invariant] with a database but no signed-in user the app stays local and 
   await h.close();
 });
 
-test('[invariant] first sign-in uploads non-empty local documents and does not create empty documents', async () => {
+test('[invariant] first sign-in preserves non-empty local documents without startup uploads', async () => {
   const h = await openClay(browser, srv.base);
-  await waitUntil(async () => (await h.log()).writes.length >= 1, 6000);
-  await sleep(1600);
-  const { writes } = await h.log();
-  assert.deepEqual(writes.map((w) => w.key).sort(), ['clay-products']);
-  for (const w of writes) {
-    assert.deepEqual(Object.keys(w.value).sort(), ['at', 'data']);
-    assert.equal(typeof w.value.at, 'number');
-    assert.equal(w.full, own(w.key));
-    assert.ok(Array.isArray(w.value.data) ? w.value.data.length > 0 : Object.keys(w.value.data || {}).length > 0, 'empty documents are not uploaded');
-  }
+  await h.settled();
+  await sleep(1600); // longer than the write debounce
+
+  assert.ok((await h.mp()).length > 0, 'non-empty local shelf remains available');
+  assert.equal((await h.log()).writes.length, 0, 'startup performs no uploads');
+
+  const store = await h.store();
+  assert.equal(
+    Object.keys(store).some((k) => k.startsWith('data/users/test-user-a/')),
+    false,
+    'startup does not create remote documents'
+  );
   await h.close();
 });
 
@@ -87,29 +89,40 @@ test('[invariant] a remote document that is newer than this device is applied an
   await h.close();
 });
 
-test('[current-behaviour] a device copy that is newer than the remote is uploaded and replaces it (newest wins by timestamp)', async () => {
+test('[invariant] a newer local device copy is preserved without automatic startup upload', async () => {
   const mine = [rec(1, 'face', 'Cleanser', 'Synthetic newer local', 'cur')];
-  const h = await openClay(browser, srv.base, { local: { 'clay-products': mine, 'clay-sync-ts': { 'clay-products': T + 9000 } }, remote: { 'clay-products': { data: FX.records, at: T } } });
+  const h = await openClay(browser, srv.base, {
+    local: { 'clay-products': mine, 'clay-sync-ts': { 'clay-products': T + 9000 } },
+    remote: { 'clay-products': { data: FX.records, at: T } },
+  });
   await h.settled();
-  await waitUntil(async () => (await h.log()).writes.some((w) => w.key === 'clay-products'), 6000);
-  const w = (await h.log()).writes.find((x) => x.key === 'clay-products');
-  assert.ok(w.value.at > T + 9000, 'the upload is stamped with the time of writing');
-  assert.ok(w.value.data.some((r) => r.n === 'Synthetic newer local'));
+  await sleep(1600);
+
+ assert.ok(
+  (await h.mp()).some((r) => r.n === 'Synthetic newer local'),
+  'newer local copy remains available'
+);
+  assert.equal((await h.log()).writes.some((w) => w.key === 'clay-products'), false, 'startup does not upload');
+  assert.deepEqual(
+    (await h.store())['data/users/test-user-a/clay-products'].data,
+    FX.records,
+    'existing remote copy remains unchanged'
+  );
   await h.close();
 });
 
-test('[invariant] a delayed non-empty local write does not overwrite a newer remote document', async () => {
+test('[invariant] a newer remote snapshot replaces stale local data after read-only startup', async () => {
   const mine = [rec(1, 'face', 'Cleanser', 'Synthetic older local', 'cur')];
   const h = await openClay(browser, srv.base, {
     local: { 'clay-products': mine, 'clay-sync-ts': { 'clay-products': T + 9000 } },
     remote: { 'clay-products': { data: FX.records, at: T } },
   });
   await h.settled();
-  await sleep(200); // initial sync has queued a delayed write from the newer local timestamp
+  await sleep(200); // startup is read-only; wait for initial remote reconciliation
   const newer = [...FX.records, rec(7, 'face', 'Serum', 'Synthetic newer remote', 'cur')];
   const remoteAt = await h.page.evaluate(() => Date.now() + 10000);
-  await h.page.evaluate(({ data, at }) => window.__fake.setSilent('clay-products', { data, at }), { data: newer, at: remoteAt });
-  await sleep(1600); // allow the queued write to re-read the now-newer remote document
+  await h.page.evaluate(({ data, at }) => window.__fake.emit('clay-products', { data, at }), { data: newer, at: remoteAt });
+  await sleep(1600); // allow the snapshot listener to apply the newer remote document
   assert.deepEqual(await h.mp(), newer, 'newer remote data is applied locally');
   assert.deepEqual(await h.page.evaluate(() => window.__fake.store()['data/users/test-user-a/clay-products'].data), newer, 'newer remote data remains saved');
   assert.equal((await h.log()).writes.some((w) => w.key === 'clay-products'), false, 'stale local snapshot is not written');

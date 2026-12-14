@@ -3,3 +3,9 @@ dist/
 index.html
 src/clay-app.js
 .wrangler/
+
+# Local-only secrets; never commit
+.dev.vars
+.env
+.env.*
+!.env.example
