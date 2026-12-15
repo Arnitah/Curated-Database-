@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-08",
+ "checked": "2026-12-15",
  "summary": {
-  "pass": 162,
-  "blocked": 10,
-  "fail": 6
+  "pass": 161,
+  "blocked": 9,
+  "fail": 8
  },
  "houses": {
   "parfum-satori": {
@@ -473,8 +473,8 @@
   },
   "korres": {
    "site": "pass",
-   "sig": "pass",
-   "price": "pass"
+   "sig": "fail 404",
+   "price": "fail 404"
   },
   "skandinavisk": {
    "site": "pass",
@@ -548,8 +548,8 @@
   },
   "sana-jardin": {
    "site": "pass",
-   "sig": "pass",
-   "price": "pass"
+   "sig": "fail 404",
+   "price": "fail 404"
   },
   "floraiku": {
    "site": "pass",
@@ -652,9 +652,9 @@
    "price": "blocked"
   },
   "bath-body-works": {
-   "site": "blocked",
-   "sig": "blocked",
-   "price": "fail ENOTFOUND"
+   "site": "pass",
+   "sig": "pass",
+   "price": "fail UND_ERR_CONNECT_TIMEOUT"
   },
   "cyklar": {
    "site": "pass",
@@ -702,9 +702,9 @@
    "price": "pass"
   },
   "cozy-khamreya": {
-   "site": "blocked",
-   "sig": "blocked",
-   "price": "blocked"
+   "site": "pass",
+   "sig": "pass",
+   "price": "pass"
   },
   "asateer": {
    "site": "pass",

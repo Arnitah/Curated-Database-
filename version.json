@@ -1,6 +1,6 @@
 {
-  "version": 203,
-  "updated_at": "2026-12-15T08:44:40.704Z",
+  "version": 204,
+  "updated_at": "2026-12-15T10:21:08.764Z",
   "datasets": {
     "clay/clays": {
       "count": 5,
@@ -334,9 +334,9 @@
     },
     "scents/fieldnotes": {
       "count": 2,
-      "bytes": 18448,
-      "hash": "f18ffcd7826a",
-      "updated_at": "2026-12-08T02:37:09.180Z"
+      "bytes": 22172,
+      "hash": "acfe8843fe61",
+      "updated_at": "2026-12-15T10:21:08.763Z"
     },
     "scents/geo": {
       "count": 178,
@@ -370,9 +370,9 @@
     },
     "scents/rates": {
       "count": 5,
-      "bytes": 772,
-      "hash": "15e4d2d06873",
-      "updated_at": "2026-12-08T02:37:09.180Z"
+      "bytes": 770,
+      "hash": "cda0538fde36",
+      "updated_at": "2026-12-15T10:21:08.764Z"
     },
     "scents/regions": {
       "count": 45,
