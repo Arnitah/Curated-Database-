@@ -1,0 +1,111 @@
+name: Host Operations — record Clay CI metadata
+
+# Separate, metadata-only observer. It never checks out or downloads the triggering run's code/artifacts.
+# Requires HOST_OPS_CI_DATABASE_URL to be configured as a repository Actions secret.
+on:
+  workflow_run:
+    workflows: ["Clay tests (advisory)"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: host-ops-clay-ci-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+  cancel-in-progress: false
+
+jobs:
+  record-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Record allow-listed workflow metadata
+        env:
+          HOST_OPS_CI_DATABASE_URL: ${{ secrets.HOST_OPS_CI_DATABASE_URL }}
+          PROJECT_REPOSITORY: ${{ github.event.repository.full_name }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          TRIGGER_EVENT: ${{ github.event.workflow_run.event }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
+          COMPLETED_AT: ${{ github.event.workflow_run.updated_at }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${HOST_OPS_CI_DATABASE_URL:-}" ]]; then
+            echo "HOST_OPS_CI_DATABASE_URL is not configured; refusing to continue." >&2
+            exit 1
+          fi
+
+          psql "$HOST_OPS_CI_DATABASE_URL" --no-psqlrc --set=ON_ERROR_STOP=1 \
+            --set=project_id="clay" \
+            --set=repository="$PROJECT_REPOSITORY" \
+            --set=run_id="$RUN_ID" \
+            --set=run_attempt="$RUN_ATTEMPT" \
+            --set=run_number="$RUN_NUMBER" \
+            --set=workflow_name="$WORKFLOW_NAME" \
+            --set=head_sha="$HEAD_SHA" \
+            --set=head_branch="$HEAD_BRANCH" \
+            --set=trigger_event="$TRIGGER_EVENT" \
+            --set=conclusion="$CONCLUSION" \
+            --set=run_url="$RUN_URL" \
+            --set=started_at="$STARTED_AT" \
+            --set=completed_at="$COMPLETED_AT" <<'SQL'
+          INSERT INTO host_ops.activity_events (
+            event_type,
+            event_version,
+            occurred_at,
+            project_id,
+            actor_kind,
+            actor_ref,
+            source_system,
+            source_event_id,
+            idempotency_key,
+            severity,
+            outcome,
+            summary,
+            payload
+          )
+          VALUES (
+            'github.workflow_run.completed',
+            1,
+            COALESCE(NULLIF(:'completed_at', '')::timestamptz, now()),
+            :'project_id',
+            'integration',
+            'github-actions',
+            'github-actions:clay-tests',
+            :'run_id' || ':' || :'run_attempt',
+            :'run_id' || ':' || :'run_attempt',
+            CASE WHEN :'conclusion' = 'success' THEN 'info'
+                 WHEN :'conclusion' = 'cancelled' THEN 'warning'
+                 ELSE 'error' END,
+            :'conclusion',
+            'Clay CI run ' || :'run_number' || ' (' || :'conclusion' || ')',
+            jsonb_build_object(
+              'repository', :'repository',
+              'workflow', :'workflow_name',
+              'run_id', :'run_id',
+              'run_attempt', :'run_attempt',
+              'run_number', :'run_number',
+              'head_sha', :'head_sha',
+              'head_branch', :'head_branch',
+              'trigger_event', :'trigger_event',
+              'conclusion', :'conclusion',
+              'run_url', :'run_url',
+              'started_at', :'started_at',
+              'completed_at', :'completed_at'
+            )
+          )
+          ON CONFLICT DO NOTHING;
+          SQL
