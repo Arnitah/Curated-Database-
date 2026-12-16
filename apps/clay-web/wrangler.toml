@@ -1,3 +1,7 @@
 name = "clay-web"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-11-24"
+
+[env.preview.vars]
+CLAY_NEON_AUTH_BASE_URL = "https://ep-morning-cake-be6d52zs.neonauth.c-9.us-east-2.aws.neon.tech/clay/auth"
+CLAY_NEON_AUTH_JWKS_URL = "https://ep-morning-cake-be6d52zs.neonauth.c-9.us-east-2.aws.neon.tech/clay/auth/.well-known/jwks.json"
