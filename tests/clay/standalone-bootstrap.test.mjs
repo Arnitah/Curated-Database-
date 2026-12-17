@@ -20,7 +20,7 @@ function authClientHarness(signedIn = true) {
   return {
     client: {
       async getSession() { return { data: session }; },
-      async token() { return { data: { token: 'signed.jwt.value' } }; },
+      async getJWTToken() { return 'signed.jwt.value'; },
       async signOut() { session = null; return { data: { success: true } }; },
       signIn: {
         async magicLink(input) { return { data: { sent: true, input } }; }

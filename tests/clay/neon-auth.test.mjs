@@ -32,9 +32,9 @@ function createAuthHarness() {
       calls.push(['getSession']);
       return { data: session };
     },
-    token: async () => {
-      calls.push(['token']);
-      return { data: { token: 'signed.jwt.value' } };
+    getJWTToken: async () => {
+      calls.push(['getJWTToken']);
+      return 'signed.jwt.value';
     },
     signIn: {
       magicLink: async input => {
@@ -69,11 +69,11 @@ test('projects only the verified user identity and never exposes session tokens'
   assert.equal(Object.hasOwn(await auth.getState(), 'token'), false);
 });
 
-test('requests a fresh user JWT through the documented token method', async () => {
+test('requests a user JWT through the documented SDK method', async () => {
   const { client, calls } = createAuthHarness();
   const auth = createClayNeonAuthAdapter(client);
   assert.equal(await auth.getAccessToken(), 'signed.jwt.value');
-  assert.deepEqual(calls.slice(0, 2), [['getSession'], ['token']]);
+  assert.deepEqual(calls.slice(0, 2), [['getSession'], ['getJWTToken']]);
 });
 
 test('does not return an anonymous token when the user is signed out', async () => {
@@ -81,7 +81,7 @@ test('does not return an anonymous token when the user is signed out', async () 
   setSession(null);
   const auth = createClayNeonAuthAdapter(client);
   await assert.rejects(auth.getAccessToken(), error => error.code === 'CLAY_SYNC_AUTH_REQUIRED');
-  assert.equal(calls.some(call => call[0] === 'token'), false);
+  assert.equal(calls.some(call => call[0] === 'getJWTToken'), false);
 });
 
 test('uses magic-link sign-in only and returns the provider-neutral result', async () => {
@@ -163,4 +163,25 @@ test('does not emit signed-out state when session refresh fails transiently', as
 
 test('rejects incomplete Managed Auth clients', () => {
   assert.throws(() => createClayNeonAuthAdapter({}), /supported Managed Neon Auth client/);
+});
+
+test('rejects missing JWT despite an authenticated session', async () => {
+  for (const token of [null, undefined, '', '   ']) {
+    const { client } = createAuthHarness();
+    client.getJWTToken = async () => token;
+    const auth = createClayNeonAuthAdapter(client);
+    await assert.rejects(
+      auth.getAccessToken(),
+      error => error.code === 'CLAY_SYNC_AUTH_REQUIRED'
+    );
+  }
+});
+
+test('propagates JWT retrieval failures', async () => {
+  const { client } = createAuthHarness();
+  client.getJWTToken = async () => {
+    throw new Error('JWT unavailable');
+  };
+  const auth = createClayNeonAuthAdapter(client);
+  await assert.rejects(auth.getAccessToken(), /JWT unavailable/);
 });

@@ -24,7 +24,7 @@ function makeSignedOutState() {
  *
  * Pass the documented @neon/auth client. Session observation uses getSession,
  * sign-in uses signIn.magicLink, sign-out uses signOut, and protected API
- * requests obtain a fresh user JWT through token() -> data.token. No private
+ * requests obtain a fresh user JWT through getJWTToken(). No private
  * SDK store internals or localStorage token persistence are used.
  *
  * Magic Link's branch setting must disable new-user registration separately;
@@ -39,7 +39,7 @@ export function createClayNeonAuthAdapter(authClient, {
       || typeof authClient.getSession !== 'function'
       || typeof authClient.signIn?.magicLink !== 'function'
       || typeof authClient.signOut !== 'function'
-      || typeof authClient.token !== 'function') {
+      || typeof authClient.getJWTToken !== 'function') {
     fail('A supported Managed Neon Auth client is required');
   }
 
@@ -69,9 +69,7 @@ export function createClayNeonAuthAdapter(authClient, {
     if (state.status !== 'signed_in') {
       fail('Sign in to Clay before syncing', 'CLAY_SYNC_AUTH_REQUIRED');
     }
-    const result = await authClient.token();
-    throwIfError(result?.error);
-    const token = result?.data?.token;
+    const token = await authClient.getJWTToken();
     if (typeof token !== 'string' || !token.trim()) {
       fail('Managed Auth did not return a user JWT', 'CLAY_SYNC_AUTH_REQUIRED');
     }

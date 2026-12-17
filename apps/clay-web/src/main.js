@@ -57,7 +57,7 @@ async function start() {
     const configResponse = await fetch('/api/clay/config', { cache: 'no-store' });
     if (!configResponse.ok) throw new Error('Clay sign-in is not configured for this environment yet.');
     const config = await configResponse.json();
-    const authClient = createAuthClient(config.authBaseUrl);
+    const authClient = createAuthClient(config.authBaseUrl, { allowAnonymous: false });
     const result = await bootstrapClayStandalone({
       authClient,
       storage: window.localStorage,
