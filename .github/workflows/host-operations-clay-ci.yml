@@ -1,14 +1,12 @@
 name: Host Operations — record Clay CI metadata
 
-# Separate, metadata-only observer. It never checks out or downloads the triggering run's code/artifacts.
-# Requires HOST_OPS_CI_DATABASE_URL to be configured as a repository Actions secret.
+# Metadata only; never check out or consume artifacts/logs from triggering workflow.
 on:
   workflow_run:
     workflows: ["Clay tests (advisory)"]
     types: [completed]
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: host-ops-clay-ci-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
@@ -16,95 +14,92 @@ concurrency:
 
 jobs:
   record-run:
+    if: >-
+      github.event.repository.full_name == 'Arnitah/Curated-Database-' &&
+      github.event.workflow_run.head_repository.full_name == 'Arnitah/Curated-Database-' &&
+      github.event.workflow_run.name == 'Clay tests (advisory)' &&
+      contains(fromJSON('["push","pull_request","workflow_dispatch"]'), github.event.workflow_run.event)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Install PostgreSQL client
         run: |
           sudo apt-get update
-          sudo apt-get install --yes postgresql-client
-
+          sudo apt-get install --yes postgresql-client ca-certificates
       - name: Record allow-listed workflow metadata
         env:
           HOST_OPS_CI_DATABASE_URL: ${{ secrets.HOST_OPS_CI_DATABASE_URL }}
           PROJECT_REPOSITORY: ${{ github.event.repository.full_name }}
+          HEAD_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
           RUN_ID: ${{ github.event.workflow_run.id }}
           RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
           RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
-          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
           TRIGGER_EVENT: ${{ github.event.workflow_run.event }}
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-          RUN_URL: ${{ github.event.workflow_run.html_url }}
           STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
           COMPLETED_AT: ${{ github.event.workflow_run.updated_at }}
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -z "${HOST_OPS_CI_DATABASE_URL:-}" ]]; then
-            echo "HOST_OPS_CI_DATABASE_URL is not configured; refusing to continue." >&2
-            exit 1
-          fi
+          python3 - <<'PY'
+          import os, re, subprocess, tempfile
+          from urllib.parse import urlsplit, unquote, parse_qs
 
-          psql "$HOST_OPS_CI_DATABASE_URL" --no-psqlrc --set=ON_ERROR_STOP=1 \
-            --set=project_id="clay" \
-            --set=repository="$PROJECT_REPOSITORY" \
-            --set=run_id="$RUN_ID" \
-            --set=run_attempt="$RUN_ATTEMPT" \
-            --set=run_number="$RUN_NUMBER" \
-            --set=workflow_name="$WORKFLOW_NAME" \
-            --set=head_sha="$HEAD_SHA" \
-            --set=head_branch="$HEAD_BRANCH" \
-            --set=trigger_event="$TRIGGER_EVENT" \
-            --set=conclusion="$CONCLUSION" \
-            --set=run_url="$RUN_URL" \
-            --set=started_at="$STARTED_AT" \
-            --set=completed_at="$COMPLETED_AT" <<'SQL'
-          INSERT INTO host_ops.activity_events (
-            event_type,
-            event_version,
-            occurred_at,
-            project_id,
-            actor_kind,
-            actor_ref,
-            source_system,
-            source_event_id,
-            idempotency_key,
-            severity,
-            outcome,
-            summary,
-            payload
-          )
-          VALUES (
-            'github.workflow_run.completed',
-            1,
-            COALESCE(NULLIF(:'completed_at', '')::timestamptz, now()),
-            :'project_id',
-            'integration',
-            'github-actions',
-            'github-actions:clay-tests',
-            :'run_id' || ':' || :'run_attempt',
-            :'run_id' || ':' || :'run_attempt',
-            CASE WHEN :'conclusion' = 'success' THEN 'info'
-                 WHEN :'conclusion' = 'cancelled' THEN 'warning'
-                 ELSE 'error' END,
-            :'conclusion',
-            'Clay CI run ' || :'run_number' || ' (' || :'conclusion' || ')',
-            jsonb_build_object(
-              'repository', :'repository',
-              'workflow', :'workflow_name',
-              'run_id', :'run_id',
-              'run_attempt', :'run_attempt',
-              'run_number', :'run_number',
-              'head_sha', :'head_sha',
-              'head_branch', :'head_branch',
-              'trigger_event', :'trigger_event',
-              'conclusion', :'conclusion',
-              'run_url', :'run_url',
-              'started_at', :'started_at',
-              'completed_at', :'completed_at'
-            )
-          )
-          ON CONFLICT DO NOTHING;
-          SQL
+          def pgpass_field(s):
+              if not s or any(ord(ch) < 32 or ord(ch) == 127 for ch in s):
+                  raise ValueError("invalid connection field")
+              return s.replace(chr(92), chr(92)*2).replace(":", chr(92)+":")
+
+          def main():
+              uri = urlsplit(os.environ.pop("HOST_OPS_CI_DATABASE_URL"))
+              params = parse_qs(uri.query, strict_parsing=True, keep_blank_values=True)
+              if (uri.scheme not in ("postgresql", "postgres") or uri.fragment
+                  or not uri.hostname or not re.fullmatch(r"[a-z0-9.-]+", uri.hostname)
+                  or not uri.hostname.endswith(".neon.tech")
+                  or uri.port not in (None, 5432)
+                  or set(params) - {"sslmode", "channel_binding"}
+                  or params.get("sslmode") != ["require"] and params.get("sslmode") != ["verify-full"]
+                  or params.get("channel_binding") != ["require"]):
+                  raise ValueError("unexpected connection configuration")
+              user = unquote(uri.username or "")
+              password = unquote(uri.password or "")
+              database = unquote(uri.path.removeprefix("/"))
+              if user != "clay_ci_event_writer" or database != "host_operations":
+                  raise ValueError("unexpected connection identity")
+              names = ["PROJECT_REPOSITORY","HEAD_REPOSITORY","WORKFLOW_NAME","RUN_ID","RUN_ATTEMPT","RUN_NUMBER","HEAD_SHA","HEAD_BRANCH","TRIGGER_EVENT","CONCLUSION","STARTED_AT","COMPLETED_AT"]
+              args = ["psql", "--no-psqlrc", "--no-password", "--set=ON_ERROR_STOP=1",
+                      "--tuples-only", "--no-align", "--quiet"]
+              args += ["--set=" + key.lower() + "=" + os.environ[key] for key in names]
+              sql = """SELECT host_ops.record_clay_ci_run(
+                :'project_repository', :'head_repository', :'workflow_name',
+                :'run_id'::bigint, :'run_attempt'::integer, :'run_number'::bigint,
+                :'head_sha', :'head_branch', :'trigger_event', :'conclusion',
+                :'started_at'::timestamptz, :'completed_at'::timestamptz
+              );"""
+              child_env = {k:v for k,v in os.environ.items() if not k.startswith("PG")}
+              with tempfile.TemporaryDirectory(prefix="host-ops-") as directory:
+                  file = os.path.join(directory, "pgpass")
+                  fields = (uri.hostname, str(uri.port or 5432), database, user, password)
+                  with os.fdopen(os.open(file, os.O_WRONLY|os.O_CREAT|os.O_EXCL, 0o600), "w") as f:
+                      f.write(":".join(pgpass_field(s) for s in fields) + chr(10))
+                  child_env.update(PGHOST=uri.hostname, PGPORT=str(uri.port or 5432),
+                                   PGDATABASE=database, PGUSER=user, PGPASSFILE=file,
+                                   PGSSLMODE="verify-full", PGSSLROOTCERT="/etc/ssl/certs/ca-certificates.crt",
+                                   PGCHANNELBINDING="require", PGCONNECT_TIMEOUT="10",
+                                   PGOPTIONS="-c statement_timeout=15000 -c lock_timeout=5000")
+                  result = subprocess.run(args, input=sql, text=True, capture_output=True,
+                                          env=child_env, timeout=30, check=True)
+                  output = result.stdout.strip()
+                  if output not in ("t", "f"):
+                      raise ValueError("unexpected database output")
+                  print("Clay CI event recorded." if output == "t" else "Clay CI event already recorded.")
+
+          try:
+              main()
+          except Exception:
+              # Do not emit connection strings, credentials or raw database errors.
+              raise SystemExit("Clay CI metadata ingestion failed; consult authorized diagnostics.")
+          PY
