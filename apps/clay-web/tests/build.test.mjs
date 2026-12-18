@@ -16,3 +16,14 @@ test('standalone builder keeps the source artifact untouched and uses a deferred
   assert.match(entry, /requestEmailSignIn/);
   assert.doesNotMatch(entry, /signUp/);
 });
+
+test('hosted build starts with an inaccessible dashboard and visible auth status', async () => {
+  const builder = await readFile(resolve(root, 'scripts/build.mjs'), 'utf8');
+  const entry = await readFile(resolve(root, 'src/main.js'), 'utf8');
+  assert.match(builder, /id="app" hidden inert/);
+  assert.match(builder, /#app\[hidden\]\s*\{\s*display:none !important/);
+  assert.match(builder, /id="clay-auth-root"><p role="status">/);
+  assert.match(entry, /createClayNeonSessionJWTReader/);
+  assert.match(entry, /if \(result.status === 'ready'\) \{[\s\S]*workspace.removeAttribute\('inert'\);\s*workspace.hidden = false;\s*root.remove\(\);/);
+  assert.doesNotMatch(entry, /getJWTToken\(/);
+});

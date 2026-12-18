@@ -11,6 +11,7 @@ import { createClayArtifactHostShim } from './artifact-host-shim.js';
  */
 export async function bootstrapClayStandalone({
   authClient,
+  readSessionJWT,
   storage = globalThis.localStorage,
   fetchImpl = globalThis.fetch,
   baseUrl = '/api/clay/sync',
@@ -24,7 +25,11 @@ export async function bootstrapClayStandalone({
     throw new TypeError('A deferred Clay app loader is required');
   }
 
-  const auth = createClayNeonAuthAdapter(authClient, { callbackURL });
+  const auth = createClayNeonAuthAdapter(authClient, {
+    callbackURL, readSessionJWT,
+    eventTarget: hostGlobal.window || hostGlobal,
+    visibilityTarget: hostGlobal.document || null
+  });
   const state = await auth.getState();
 
   if (state.status !== 'signed_in') {

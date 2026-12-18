@@ -98,3 +98,21 @@ test('requests a reload boundary when the authenticated account changes', async 
   await assert.rejects(shim.use('db'), /disposed/);
   shim.dispose();
 });
+
+test('binds every sync request to the identity which opened the workspace', async () => {
+  const harness = authHarness();
+  const ids = [];
+  harness.auth.getAccessToken = async expectedId => {
+    ids.push(expectedId);
+    return 'signed.jwt.value';
+  };
+  const shim = await createClayArtifactHostShim({
+    auth: harness.auth, storage: fakeStorage(), pollIntervalMs: 0,
+    fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ collection: 'products', generation: 1, revision: 0, records: [] }) }),
+    onIdentityChange() {}
+  });
+  const db = await shim.use('db');
+  await db.collection('data/users/test-user-a').doc('clay-products').get();
+  assert.deepEqual(ids, ['test-user-a']);
+  shim.dispose();
+});

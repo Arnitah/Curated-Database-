@@ -20,7 +20,6 @@ function authClientHarness(signedIn = true) {
   return {
     client: {
       async getSession() { return { data: session }; },
-      async getJWTToken() { return 'signed.jwt.value'; },
       async signOut() { session = null; return { data: { success: true } }; },
       signIn: {
         async magicLink(input) { return { data: { sent: true, input } }; }
@@ -37,6 +36,7 @@ test('does not load personal-data scripts for signed-out visitors', async () => 
   let loaded = false;
   const boot = await bootstrapClayStandalone({
     authClient: auth.client,
+    readSessionJWT: async () => 'signed.jwt.value',
     storage: fakeStorage(),
     hostGlobal: {},
     loadApp: async () => { loaded = true; }
@@ -58,6 +58,7 @@ test('installs scoped storage and host shim before loading the app bundle', asyn
 
   const boot = await bootstrapClayStandalone({
     authClient: auth.client,
+    readSessionJWT: async () => 'signed.jwt.value',
     storage,
     hostGlobal,
     fetchImpl: async () => { throw new Error('no network call expected'); },
@@ -88,6 +89,7 @@ test('cleans up host globals when app loading fails', async () => {
   const hostGlobal = {};
   await assert.rejects(bootstrapClayStandalone({
     authClient: auth.client,
+    readSessionJWT: async () => 'signed.jwt.value',
     storage: fakeStorage(),
     hostGlobal,
     fetchImpl: async () => { throw new Error('unused'); },

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createClayNeonAuthAdapter } from '../../apps/clay-sync/neon-auth.js';
+import { createClayNeonAuthAdapter, createClayNeonSessionJWTReader } from '../../apps/clay-sync/neon-auth.js';
 
 function eventTarget() {
   const listeners = new Map();
@@ -32,10 +32,6 @@ function createAuthHarness() {
       calls.push(['getSession']);
       return { data: session };
     },
-    getJWTToken: async () => {
-      calls.push(['getJWTToken']);
-      return 'signed.jwt.value';
-    },
     signIn: {
       magicLink: async input => {
         calls.push(['magicLink', input]);
@@ -51,6 +47,10 @@ function createAuthHarness() {
   return {
     client,
     calls,
+    readSessionJWT: async userId => {
+      calls.push(['readSessionJWT', userId]);
+      return 'signed.jwt.value';
+    },
     setSession(value) { session = value; }
   };
 }
@@ -60,8 +60,8 @@ async function flush() {
 }
 
 test('projects only the verified user identity and never exposes session tokens', async () => {
-  const { client } = createAuthHarness();
-  const auth = createClayNeonAuthAdapter(client);
+  const { client, readSessionJWT } = createAuthHarness();
+  const auth = createClayNeonAuthAdapter(client, { readSessionJWT });
   assert.deepEqual(await auth.getState(), {
     status: 'signed_in',
     user: { id: 'neon-user-a', email: 'synthetic-user-a-email' }
@@ -69,24 +69,24 @@ test('projects only the verified user identity and never exposes session tokens'
   assert.equal(Object.hasOwn(await auth.getState(), 'token'), false);
 });
 
-test('requests a user JWT through the documented SDK method', async () => {
-  const { client, calls } = createAuthHarness();
-  const auth = createClayNeonAuthAdapter(client);
+test('requests a user JWT for the signed-in identity', async () => {
+  const { client, calls, readSessionJWT } = createAuthHarness();
+  const auth = createClayNeonAuthAdapter(client, { readSessionJWT });
   assert.equal(await auth.getAccessToken(), 'signed.jwt.value');
-  assert.deepEqual(calls.slice(0, 2), [['getSession'], ['getJWTToken']]);
+  assert.deepEqual(calls.slice(0, 2), [['getSession'], ['readSessionJWT', 'neon-user-a']]);
 });
 
 test('does not return an anonymous token when the user is signed out', async () => {
-  const { client, setSession, calls } = createAuthHarness();
+  const { client, setSession, calls, readSessionJWT } = createAuthHarness();
   setSession(null);
-  const auth = createClayNeonAuthAdapter(client);
+  const auth = createClayNeonAuthAdapter(client, { readSessionJWT });
   await assert.rejects(auth.getAccessToken(), error => error.code === 'CLAY_SYNC_AUTH_REQUIRED');
-  assert.equal(calls.some(call => call[0] === 'getJWTToken'), false);
+  assert.equal(calls.some(call => call[0] === 'readSessionJWT'), false);
 });
 
 test('uses magic-link sign-in only and returns the provider-neutral result', async () => {
-  const { client, calls } = createAuthHarness();
-  const auth = createClayNeonAuthAdapter(client, { callbackURL: '/auth/callback' });
+  const { client, calls, readSessionJWT } = createAuthHarness();
+  const auth = createClayNeonAuthAdapter(client, { readSessionJWT, callbackURL: '/auth/callback' });
   assert.deepEqual(await auth.requestEmailSignIn('  synthetic-person-email  '), {
     status: 'link_sent',
     email: 'synthetic-person-email'
@@ -99,8 +99,8 @@ test('uses magic-link sign-in only and returns the provider-neutral result', asy
 });
 
 test('emits signed-out state and returns the normalized sign-out result', async () => {
-  const { client } = createAuthHarness();
-  const auth = createClayNeonAuthAdapter(client);
+  const { client, readSessionJWT } = createAuthHarness();
+  const auth = createClayNeonAuthAdapter(client, { readSessionJWT });
   const states = [];
   const unsubscribe = auth.onStateChange(state => states.push(state));
   await flush();
@@ -111,11 +111,12 @@ test('emits signed-out state and returns the normalized sign-out result', async 
 });
 
 test('refreshes session state on focus, page show and visible-tab changes', async () => {
-  const { client, setSession } = createAuthHarness();
+  const { client, setSession, readSessionJWT } = createAuthHarness();
   const windowTarget = eventTarget();
   const documentTarget = eventTarget();
   documentTarget.visibilityState = 'visible';
   const auth = createClayNeonAuthAdapter(client, {
+    readSessionJWT,
     eventTarget: windowTarget,
     visibilityTarget: documentTarget
   });
@@ -141,7 +142,7 @@ test('refreshes session state on focus, page show and visible-tab changes', asyn
 });
 
 test('does not emit signed-out state when session refresh fails transiently', async () => {
-  const { client } = createAuthHarness();
+  const { client, readSessionJWT } = createAuthHarness();
   let fail = false;
   const original = client.getSession;
   client.getSession = async () => {
@@ -149,7 +150,7 @@ test('does not emit signed-out state when session refresh fails transiently', as
     return original();
   };
   const windowTarget = eventTarget();
-  const auth = createClayNeonAuthAdapter(client, { eventTarget: windowTarget });
+  const auth = createClayNeonAuthAdapter(client, { readSessionJWT, eventTarget: windowTarget });
   const states = [];
   const unsubscribe = auth.onStateChange(state => states.push(state));
   await flush();
@@ -168,8 +169,7 @@ test('rejects incomplete Managed Auth clients', () => {
 test('rejects missing JWT despite an authenticated session', async () => {
   for (const token of [null, undefined, '', '   ']) {
     const { client } = createAuthHarness();
-    client.getJWTToken = async () => token;
-    const auth = createClayNeonAuthAdapter(client);
+    const auth = createClayNeonAuthAdapter(client, { readSessionJWT: async () => token });
     await assert.rejects(
       auth.getAccessToken(),
       error => error.code === 'CLAY_SYNC_AUTH_REQUIRED'
@@ -179,9 +179,76 @@ test('rejects missing JWT despite an authenticated session', async () => {
 
 test('propagates JWT retrieval failures', async () => {
   const { client } = createAuthHarness();
-  client.getJWTToken = async () => {
-    throw new Error('JWT unavailable');
-  };
-  const auth = createClayNeonAuthAdapter(client);
+  const auth = createClayNeonAuthAdapter(client, {
+    readSessionJWT: async () => { throw new Error('JWT unavailable'); }
+  });
   await assert.rejects(auth.getAccessToken(), /JWT unavailable/);
+});
+
+const BASE = 'https://auth.example.test/clay/auth';
+const USER = 'neon-user-a';
+// Synthetic JWT-shaped test data, never an authentic or usable credential.
+const jwtFor = sub => 'eyJhbGciOiJFZERTQSJ9.' +
+  Buffer.from(JSON.stringify({ sub })).toString('base64url') + '.test_signature';
+const sessionFor = id => ({ session: { id: 'synthetic-session', token: 'opaque-session-secret' }, user: { id } });
+function responseFor(data, token = null, status = 200) {
+  const headers = { 'content-type': 'application/json' };
+  if (token !== null) headers['set-auth-jwt'] = token;
+  return new Response(JSON.stringify(data), { status, headers });
+}
+
+test('uses the live-proven session header contract with cookie credentials and no cache', async () => {
+  const calls = [];
+  const readSessionJWT = createClayNeonSessionJWTReader({
+    authBaseUrl: BASE + '/',
+    fetchImpl: async (url, options) => {
+      calls.push([url, options]);
+      return responseFor(sessionFor(USER), jwtFor(USER));
+    }
+  });
+  const { client } = createAuthHarness();
+  const auth = createClayNeonAuthAdapter(client, { readSessionJWT });
+  assert.equal(await auth.getAccessToken(USER), jwtFor(USER));
+  assert.deepEqual(calls, [[BASE + '/get-session', {
+    credentials: 'include', cache: 'no-store', redirect: 'error'
+  }]]);
+});
+
+test('fails closed on sign-out, wrong session identity, missing header or wrong JWT subject', async () => {
+  for (const [data, token, status] of [
+    [null, jwtFor(USER), 200],
+    [sessionFor('other-user'), jwtFor(USER), 200],
+    [sessionFor(USER), jwtFor('other-user'), 200],
+    [sessionFor(USER), null, 200],
+    [{ error: 'unauthorized' }, null, 401],
+    [sessionFor(USER), 'not-a-jwt', 200],
+    [sessionFor(USER), 'a.eA.c', 200]
+  ]) {
+    const read = createClayNeonSessionJWTReader({
+      authBaseUrl: BASE, fetchImpl: async () => responseFor(data, token, status)
+    });
+    await assert.rejects(read(USER), error => error.code === 'CLAY_SYNC_AUTH_REQUIRED');
+  }
+});
+
+test('never falls back to a token in the session body', async () => {
+  const read = createClayNeonSessionJWTReader({
+    authBaseUrl: BASE,
+    fetchImpl: async () => responseFor({ ...sessionFor(USER), session: { token: jwtFor(USER) } })
+  });
+  await assert.rejects(read(USER), error => error.code === 'CLAY_SYNC_AUTH_REQUIRED');
+});
+
+test('blocks an old workspace identity before requesting a new account token', async () => {
+  const { client, calls, readSessionJWT, setSession } = createAuthHarness();
+  const auth = createClayNeonAuthAdapter(client, { readSessionJWT });
+  setSession(sessionFor('other-user'));
+  await assert.rejects(auth.getAccessToken(USER), error => error.code === 'CLAY_SYNC_AUTH_REQUIRED');
+  assert.equal(calls.some(call => call[0] === 'readSessionJWT'), false);
+});
+
+test('rejects an unsafe Auth endpoint', () => {
+  for (const authBaseUrl of ['http://auth.example.test/auth', 'https://user:pass@auth.example.test/auth', BASE + '?x=1', BASE + '#fragment']) {
+    assert.throws(() => createClayNeonSessionJWTReader({ authBaseUrl }), /secure base URL/);
+  }
 });

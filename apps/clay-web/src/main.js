@@ -1,10 +1,9 @@
 import { createAuthClient } from '@neon/auth';
 import { bootstrapClayStandalone } from '../../clay-sync/standalone-bootstrap.js';
+import { createClayNeonSessionJWTReader } from '../../clay-sync/neon-auth.js';
 
-const root = document.createElement('main');
-root.id = 'clay-auth-root';
-root.style.cssText = 'min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg,#f3ece1);color:var(--ink,#2b211a);font:16px/1.5 system-ui,sans-serif';
-document.body.append(root);
+const root = document.getElementById('clay-auth-root');
+const workspace = document.getElementById('app');
 
 function showMessage(message, isError = false) {
   const node = root.querySelector('[data-message]');
@@ -58,10 +57,12 @@ async function start() {
     if (!configResponse.ok) throw new Error('Clay sign-in is not configured for this environment yet.');
     const config = await configResponse.json();
     const authClient = createAuthClient(config.authBaseUrl, { allowAnonymous: false });
+    const fetchImpl = window.fetch.bind(window);
     const result = await bootstrapClayStandalone({
       authClient,
+      readSessionJWT: createClayNeonSessionJWTReader({ authBaseUrl: config.authBaseUrl, fetchImpl }),
       storage: window.localStorage,
-      fetchImpl: window.fetch.bind(window),
+      fetchImpl,
       hostGlobal: window,
       callbackURL: window.location.origin + window.location.pathname,
       onDiagnostic: event => console.info('[Clay sync diagnostic]', event),
@@ -71,8 +72,10 @@ async function start() {
     });
 
     if (result.status === 'ready') {
-      root.remove();
       installSignOutControl(result.auth);
+      workspace.removeAttribute('inert');
+      workspace.hidden = false;
+      root.remove();
     }
 
     if (result.status === 'signed_out') {

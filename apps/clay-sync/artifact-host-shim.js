@@ -42,7 +42,7 @@ export async function createClayArtifactHostShim({
   const scopedStorage = createClayScopedStorage(storage, { userId });
   const records = createClayPagesRecordsAdapter({
     baseUrl,
-    getAccessToken: auth.getAccessToken,
+    getAccessToken: () => auth.getAccessToken(userId),
     fetchImpl,
     onDiagnostic
   });

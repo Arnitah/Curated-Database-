@@ -19,12 +19,54 @@ function makeSignedOutState() {
   return assertClaySyncIdentityState({ status: 'signed_out', user: null });
 }
 
+/** Read a fresh JWT from Neon's documented authenticated session response.
+ * The response body contains the session identity, not a bearer JWT.
+ * Never persist or log either token. Signature, expiry and issuer are verified
+ * by the Pages API; the client-side subject check only guards account switching.
+ */
+export function createClayNeonSessionJWTReader({ authBaseUrl, fetchImpl = globalThis.fetch } = {}) {
+  const base = new URL(authBaseUrl);
+  if (base.protocol !== 'https:' || base.username || base.password || base.search || base.hash) {
+    fail('Managed Auth requires a secure base URL');
+  }
+  if (typeof fetchImpl !== 'function') fail('A fetch implementation is required');
+  const sessionUrl = base.href.replace(/\/$/, '') + '/get-session';
+
+  return async function readSessionJWT(expectedUserId) {
+    const response = await fetchImpl(sessionUrl, {
+      credentials: 'include', cache: 'no-store', redirect: 'error'
+    });
+    if (!response.ok) fail('Managed Auth could not refresh the session', 'CLAY_SYNC_AUTH_REQUIRED');
+    let data;
+    try { data = await response.json(); }
+    catch { fail('Managed Auth returned an invalid session response'); }
+    if (!data?.session || !expectedUserId || data?.user?.id !== expectedUserId) {
+      fail('The Clay account changed or signed out. Sign in again.', 'CLAY_SYNC_AUTH_REQUIRED');
+    }
+    const token = response.headers.get('set-auth-jwt');
+    if (typeof token !== 'string' || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) {
+      fail('Managed Auth did not return a user JWT', 'CLAY_SYNC_AUTH_REQUIRED');
+    }
+    let payload;
+    try {
+      const encoded = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+      payload = JSON.parse(new TextDecoder().decode(bytes));
+    } catch { fail('Managed Auth returned a malformed JWT', 'CLAY_SYNC_AUTH_REQUIRED'); }
+    if (payload?.sub !== expectedUserId) {
+      fail('Managed Auth returned a JWT for a different account', 'CLAY_SYNC_AUTH_REQUIRED');
+    }
+    return token;
+  };
+}
+
 /**
  * Managed Neon Auth adapter for the provider-neutral Clay identity port.
  *
  * Pass the documented @neon/auth client. Session observation uses getSession,
  * sign-in uses signIn.magicLink, sign-out uses signOut, and protected API
- * requests obtain a fresh user JWT through getJWTToken(). No private
+ * requests obtain a fresh user JWT through the authenticated session header.
+ * No private
  * SDK store internals or localStorage token persistence are used.
  *
  * Magic Link's branch setting must disable new-user registration separately;
@@ -32,6 +74,7 @@ function makeSignedOutState() {
  */
 export function createClayNeonAuthAdapter(authClient, {
   callbackURL = '/',
+  readSessionJWT,
   eventTarget = null,
   visibilityTarget = null
 } = {}) {
@@ -39,7 +82,7 @@ export function createClayNeonAuthAdapter(authClient, {
       || typeof authClient.getSession !== 'function'
       || typeof authClient.signIn?.magicLink !== 'function'
       || typeof authClient.signOut !== 'function'
-      || typeof authClient.getJWTToken !== 'function') {
+      || typeof readSessionJWT !== 'function') {
     fail('A supported Managed Neon Auth client is required');
   }
 
@@ -64,12 +107,12 @@ export function createClayNeonAuthAdapter(authClient, {
     });
   }
 
-  async function getAccessToken() {
+  async function getAccessToken(expectedUserId = null) {
     const state = await getState();
-    if (state.status !== 'signed_in') {
+    if (state.status !== 'signed_in' || (expectedUserId !== null && state.user.id !== expectedUserId)) {
       fail('Sign in to Clay before syncing', 'CLAY_SYNC_AUTH_REQUIRED');
     }
-    const token = await authClient.getJWTToken();
+    const token = await readSessionJWT(state.user.id);
     if (typeof token !== 'string' || !token.trim()) {
       fail('Managed Auth did not return a user JWT', 'CLAY_SYNC_AUTH_REQUIRED');
     }
