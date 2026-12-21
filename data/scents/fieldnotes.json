@@ -2,6 +2,136 @@
  "_about": "The Atlas's field notebook: what was found, checked, corrected or excluded, newest first. The weekly check adds price changes and broken links automatically.",
  "entries": [
   {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at whipped's shop since last week; needs review.",
+   "ref": "whipped"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at miller-harris's shop since last week; needs review.",
+   "ref": "miller-harris"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at mizensir's shop since last week; needs review.",
+   "ref": "mizensir"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at sultan-pasha's shop since last week; needs review.",
+   "ref": "sultan-pasha"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at meleg-perfumes's shop since last week; needs review.",
+   "ref": "meleg-perfumes"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at the-body-tale's shop since last week; needs review.",
+   "ref": "the-body-tale"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at fugazzi's shop since last week; needs review.",
+   "ref": "fugazzi"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at eau-so-dramatic's shop since last week; needs review.",
+   "ref": "eau-so-dramatic"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at fraganote's shop since last week; needs review.",
+   "ref": "fraganote"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at gabar's shop since last week; needs review.",
+   "ref": "gabar"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at aurra-london's shop since last week; needs review.",
+   "ref": "aurra-london"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "price-change",
+   "text": "Live price changed at lydeen's shop since last week; needs review.",
+   "ref": "lydeen"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "broken-link",
+   "text": "A link for swiss-arabian failed this week (site, perfume page or price source).",
+   "ref": "swiss-arabian"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "broken-link",
+   "text": "A link for saint-dici failed this week (site, perfume page or price source).",
+   "ref": "saint-dici"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "broken-link",
+   "text": "A link for fueguia-1833 failed this week (site, perfume page or price source).",
+   "ref": "fueguia-1833"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "broken-link",
+   "text": "A link for natura failed this week (site, perfume page or price source).",
+   "ref": "natura"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "broken-link",
+   "text": "A link for korres failed this week (site, perfume page or price source).",
+   "ref": "korres"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "broken-link",
+   "text": "A link for sana-jardin failed this week (site, perfume page or price source).",
+   "ref": "sana-jardin"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "broken-link",
+   "text": "A link for pekji failed this week (site, perfume page or price source).",
+   "ref": "pekji"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "broken-link",
+   "text": "A link for strangers-parfumerie failed this week (site, perfume page or price source).",
+   "ref": "strangers-parfumerie"
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "stale",
+   "text": "1 houses have no price seen in the last six months: waters-and-wild."
+  },
+  {
+   "on": "2026-12-21",
+   "kind": "checked",
+   "text": "Weekly check: 152 houses fully reachable, 18 blocked a robot, 8 with a failing link; 111 shop prices read live."
+  },
+  {
    "on": "2026-12-15",
    "kind": "price-change",
    "text": "Live price changed at kitowa's shop since last week; needs review.",

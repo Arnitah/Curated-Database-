@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15",
+ "checked": "2026-12-21",
  "note": "Live variant prices read from shop product data. Prices are in each shop’s base currency, which can differ from the local price on the page (e.g. a store that shows CAD may report USD here). \"changed\" means different from the last run: review and update houses.json by hand.",
  "houses": {
   "to-summer": {
@@ -14,30 +14,6 @@
     {
      "title": "100ML",
      "price": 282.9,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "bombay-perfumery": {
-   "src": "https://global.bombayperfumery.com/collections/perfumes/products/chai-musk.json",
-   "product": "CHAI MUSK",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 90,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "spa-ceylon": {
-   "src": "https://lk.spaceylon.com/products/kandyan-rose-eau-de-perfume-100ml.json",
-   "product": "Kandyan Rose - Eau De Perfume 100ml",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 15900,
      "available": null
     }
    ],
@@ -65,6 +41,30 @@
     {
      "title": "150 5.25\" sticks box",
      "price": 15.95,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "bombay-perfumery": {
+   "src": "https://global.bombayperfumery.com/collections/perfumes/products/chai-musk.json",
+   "product": "CHAI MUSK",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": 90,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "spa-ceylon": {
+   "src": "https://lk.spaceylon.com/products/kandyan-rose-eau-de-perfume-100ml.json",
+   "product": "Kandyan Rose - Eau De Perfume 100ml",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": 15900,
      "available": null
     }
    ],
@@ -107,6 +107,28 @@
    "src": "https://shop.fueguia.com/products/agua-magnoliana.json",
    "error": 404
   },
+  "imaginary-authors": {
+   "src": "https://imaginaryauthors.com/products/a-city-on-fire.json",
+   "product": "A CITY ON FIRE - FRAGRANCE",
+   "variants": [
+    {
+     "title": "50ml",
+     "price": 115,
+     "available": null
+    },
+    {
+     "title": "14ml",
+     "price": 46,
+     "available": null
+    },
+    {
+     "title": "2ml",
+     "price": 7,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
   "goldfield-banks": {
    "src": "https://www.goldfieldandbanks.com/products/pacific-rock-moss.json",
    "product": "Pacific Rock Moss",
@@ -134,23 +156,17 @@
    ],
    "changed": false
   },
-  "imaginary-authors": {
-   "src": "https://imaginaryauthors.com/products/a-city-on-fire.json",
-   "product": "A CITY ON FIRE - FRAGRANCE",
+  "coqui-coqui": {
+   "src": "https://www.luckyscent.com/products/flor-de-naranjo-by-coqui-coqui.json",
+   "error": 404
+  },
+  "reunrom": {
+   "src": "https://reunrom.com/products/reunrom-perfume-100ml-bangkokian-moon-cap.json",
+   "product": "REUNROM Moon Perfume 100ml Bangkokian",
    "variants": [
     {
-     "title": "50ml",
-     "price": 115,
-     "available": null
-    },
-    {
-     "title": "14ml",
-     "price": 46,
-     "available": null
-    },
-    {
-     "title": "2ml",
-     "price": 7,
+     "title": "Default Title",
+     "price": 1832,
      "available": null
     }
    ],
@@ -160,10 +176,6 @@
    "src": "https://www.luckyscent.com/products/copala-by-xinu.json",
    "error": 404
   },
-  "coqui-coqui": {
-   "src": "https://www.luckyscent.com/products/flor-de-naranjo-by-coqui-coqui.json",
-   "error": 404
-  },
   "hiram-green": {
    "src": "https://hiramgreen.com/products/moon-bloom.json",
    "product": "Moon bloom",
@@ -171,18 +183,6 @@
     {
      "title": "Default Title",
      "price": 220,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "youssoful": {
-   "src": "https://www.dodoskin.com/products/youssoful-je-taime-extrait-de-parfum-50ml.json",
-   "product": "YOUSSOFUL Je T'aime Extrait De Parfum 50ml",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 75,
      "available": null
     }
    ],
@@ -217,21 +217,21 @@
    ],
    "changed": false
   },
+  "kst-scent": {
+   "src": "https://stele.nyc/products/kst-scent-banana-milk-coffee-eau-de-parfum.json",
+   "error": 403
+  },
   "whipped": {
    "src": "https://sukoshi.com/products/whipped-yujamong-juicy-hair-perfume-keyring-set.json",
    "product": "WHIPPED Yujamong Juicy Hair Perfume & Keyring Set",
    "variants": [
     {
      "title": "Default Title",
-     "price": 33.99,
+     "price": 28.89,
      "available": null
     }
    ],
-   "changed": false
-  },
-  "kst-scent": {
-   "src": "https://stele.nyc/products/kst-scent-banana-milk-coffee-eau-de-parfum.json",
-   "error": 403
+   "changed": true
   },
   "oct-kw": {
    "src": "https://octkw.com/products/hot-cakes-%F0%9F%8E%82.json",
@@ -245,17 +245,17 @@
    ],
    "changed": false
   },
-  "kitowa": {
-   "src": "https://kitowa.co.jp/products/eau-eclosion-sandalwood.json",
-   "product": "EAU ÉCLOSION SANDALWOOD",
+  "youssoful": {
+   "src": "https://www.dodoskin.com/products/youssoful-je-taime-extrait-de-parfum-50ml.json",
+   "product": "YOUSSOFUL Je T'aime Extrait De Parfum 50ml",
    "variants": [
     {
      "title": "Default Title",
-     "price": 174,
+     "price": 75,
      "available": null
     }
    ],
-   "changed": true
+   "changed": false
   },
   "isak": {
    "src": "https://isakfragrances.com/products/a-royal-walk-perfume.json",
@@ -264,22 +264,6 @@
     {
      "title": "100ml",
      "price": 3600,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "dries-van-noten": {
-   "src": "https://www.luckyscent.com/products/soie-malaquais-by-dries-van-noten.json",
-   "error": 404
-  },
-  "reunrom": {
-   "src": "https://reunrom.com/products/reunrom-perfume-100ml-bangkokian-moon-cap.json",
-   "product": "REUNROM Moon Perfume 100ml Bangkokian",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 1832,
      "available": null
     }
    ],
@@ -302,6 +286,10 @@
    ],
    "changed": false
   },
+  "dries-van-noten": {
+   "src": "https://www.luckyscent.com/products/soie-malaquais-by-dries-van-noten.json",
+   "error": 404
+  },
   "neesh": {
    "src": "https://neeshperfumes.com/products/haute-vetiver.json",
    "product": "Haute Vetiver",
@@ -322,23 +310,6 @@
      "available": null
     }
    ],
-   "changed": true
-  },
-  "saff-and-co": {
-   "src": "https://saffnco.com/products/extrait-de-parfum-mechline.json",
-   "product": "Extrait de Parfum MECHLINE",
-   "variants": [
-    {
-     "title": "MECHLINE",
-     "price": 319000,
-     "available": null
-    },
-    {
-     "title": "Glow in Pink Bundle",
-     "price": 638000,
-     "available": null
-    }
-   ],
    "changed": false
   },
   "the-perfumatory": {
@@ -353,6 +324,18 @@
    ],
    "changed": false
   },
+  "kitowa": {
+   "src": "https://kitowa.co.jp/products/eau-eclosion-sandalwood.json",
+   "product": "EAU ÉCLOSION SANDALWOOD",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": 174,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
   "afnan": {
    "src": "https://afnan.com/products/turathi-electric.json",
    "product": "Turathi Electric",
@@ -360,52 +343,6 @@
     {
      "title": "Eau De Parfum / 90 ML / Unisex",
      "price": 150,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "universal-flowering": {
-   "src": "https://universalflowering.com/products/big-night.json",
-   "product": "BIG NIGHT",
-   "variants": [
-    {
-     "title": "50ml Glass Atomizer",
-     "price": 180,
-     "available": null
-    },
-    {
-     "title": "15ml Glass Atomizer",
-     "price": 85,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "monsillage": {
-   "src": "https://monsillage.com/products/eau-de-celeri-1.json",
-   "product": "Eau de Céleri",
-   "variants": [
-    {
-     "title": "Default",
-     "price": 82,
-     "available": null
-    }
-   ],
-   "changed": true
-  },
-  "curionoir": {
-   "src": "https://curionoir.com/products/moon-moss-1.json",
-   "product": "MOON MOSS",
-   "variants": [
-    {
-     "title": "50ml Extrait de Parfum - MOON MOSS",
-     "price": 265,
-     "available": null
-    },
-    {
-     "title": "4ml Pocket Parfum - MOON MOSS",
-     "price": 60,
      "available": null
     }
    ],
@@ -443,13 +380,76 @@
    ],
    "changed": false
   },
-  "the-virtue": {
-   "src": "https://thevirtue.co.nz/products/back-beach-15ml-parfum.json",
-   "product": "Back Beach Parfum 15ml",
+  "universal-flowering": {
+   "src": "https://universalflowering.com/products/big-night.json",
+   "product": "BIG NIGHT",
+   "variants": [
+    {
+     "title": "50ml Glass Atomizer",
+     "price": 180,
+     "available": null
+    },
+    {
+     "title": "15ml Glass Atomizer",
+     "price": 85,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "saff-and-co": {
+   "src": "https://saffnco.com/products/extrait-de-parfum-mechline.json",
+   "product": "Extrait de Parfum MECHLINE",
+   "variants": [
+    {
+     "title": "MECHLINE",
+     "price": 319000,
+     "available": null
+    },
+    {
+     "title": "Glow in Pink Bundle",
+     "price": 638000,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "curionoir": {
+   "src": "https://curionoir.com/products/moon-moss-1.json",
+   "product": "MOON MOSS",
+   "variants": [
+    {
+     "title": "50ml Extrait de Parfum - MOON MOSS",
+     "price": 265,
+     "available": null
+    },
+    {
+     "title": "4ml Pocket Parfum - MOON MOSS",
+     "price": 60,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "monsillage": {
+   "src": "https://monsillage.com/products/eau-de-celeri-1.json",
+   "product": "Eau de Céleri",
+   "variants": [
+    {
+     "title": "Default",
+     "price": 82,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "diptyque": {
+   "src": "https://diptyqueparis.com/products/eau-de-parfum-philosykos-philop75cv1.json",
+   "product": "Philosykos - Eau de parfum",
    "variants": [
     {
      "title": "Default Title",
-     "price": 89,
+     "price": 180,
      "available": null
     }
    ],
@@ -467,13 +467,25 @@
    ],
    "changed": false
   },
-  "essential-parfums": {
-   "src": "https://essentialparfums.com/products/bois-imperial-extrait-de-parfum-vaporisateur-30-ml.json",
-   "product": "Bois Impérial - Extrait de Parfum Vaporisateur 30 ML",
+  "the-virtue": {
+   "src": "https://thevirtue.co.nz/products/back-beach-15ml-parfum.json",
+   "product": "Back Beach Parfum 15ml",
    "variants": [
     {
      "title": "Default Title",
-     "price": 98,
+     "price": 89,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "goutal": {
+   "src": "https://goutalparis.com/products/eau-dhadrien-mixte.json",
+   "product": "Eau d'Hadrien",
+   "variants": [
+    {
+     "title": "100 ml",
+     "price": 205,
      "available": null
     }
    ],
@@ -501,30 +513,6 @@
    ],
    "changed": false
   },
-  "goutal": {
-   "src": "https://goutalparis.com/products/eau-dhadrien-mixte.json",
-   "product": "Eau d'Hadrien",
-   "variants": [
-    {
-     "title": "100 ml",
-     "price": 205,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "diptyque": {
-   "src": "https://diptyqueparis.com/products/eau-de-parfum-philosykos-philop75cv1.json",
-   "product": "Philosykos - Eau de parfum",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 180,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
   "ormaie": {
    "src": "https://ormaie.com/products/papier-carbone-50ml.json",
    "product": "Papier Carbone",
@@ -532,6 +520,34 @@
     {
      "title": "Default Title",
      "price": 300,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "essential-parfums": {
+   "src": "https://essentialparfums.com/products/bois-imperial-extrait-de-parfum-vaporisateur-30-ml.json",
+   "error": 404
+  },
+  "serge-lutens": {
+   "src": "https://sergelutens.com/products/fille-en-aiguilles-eau-de-parfum-spray.json",
+   "product": "Fille en aiguilles",
+   "variants": [
+    {
+     "title": "100 ml",
+     "price": 375,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "floral-street": {
+   "src": "https://floralstreet.com/products/electric-rhubarb-eau-de-parfum-50ml-10ml-bundle.json",
+   "product": "Electric Rhubarb Eau de Parfum 50ml + 10ml Bundle",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": 86,
      "available": null
     }
    ],
@@ -566,30 +582,6 @@
    ],
    "changed": false
   },
-  "floral-street": {
-   "src": "https://floralstreet.com/products/electric-rhubarb-eau-de-parfum-50ml-10ml-bundle.json",
-   "product": "Electric Rhubarb Eau de Parfum 50ml + 10ml Bundle",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 86,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "serge-lutens": {
-   "src": "https://sergelutens.com/products/fille-en-aiguilles-eau-de-parfum-spray.json",
-   "product": "Fille en aiguilles",
-   "variants": [
-    {
-     "title": "100 ml",
-     "price": 375,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
   "maison-crivelli": {
    "src": "https://maisoncrivelli.com/products/hibiscus-mahajad.json",
    "product": "Hibiscus Mahajád",
@@ -618,28 +610,11 @@
    "variants": [
     {
      "title": "100ml EDP",
-     "price": 153,
+     "price": 152,
      "available": null
     }
    ],
    "changed": true
-  },
-  "santa-maria-novella": {
-   "src": "https://us.smnovella.com/products/edcregina.json",
-   "product": "Acqua della Regina",
-   "variants": [
-    {
-     "title": "100 ml - 3.40 fl.oz.",
-     "price": 180,
-     "available": null
-    },
-    {
-     "title": "50 ml - 1.70 fl.oz.",
-     "price": 130,
-     "available": null
-    }
-   ],
-   "changed": false
   },
   "ormonde-jayne": {
    "src": "https://ormondejayne.com/products/bijou-zafran.json",
@@ -665,6 +640,23 @@
     {
      "title": "50 ml",
      "price": 205,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "santa-maria-novella": {
+   "src": "https://us.smnovella.com/products/edcregina.json",
+   "product": "Acqua della Regina",
+   "variants": [
+    {
+     "title": "100 ml - 3.40 fl.oz.",
+     "price": 180,
+     "available": null
+    },
+    {
+     "title": "50 ml - 1.70 fl.oz.",
+     "price": 130,
      "available": null
     }
    ],
@@ -699,6 +691,18 @@
    ],
    "changed": false
   },
+  "mizensir": {
+   "src": "https://mizensir.com/products/bright-wood-eau-de-parfum.json",
+   "product": "BRIGHT WOOD | Eau de parfum",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": 192,
+     "available": null
+    }
+   ],
+   "changed": true
+  },
   "bdk-parfums": {
    "src": "https://bdkparfums.com/products/la-famille-gris-charnel.json",
    "product": "Le Rituel Gris Charnel",
@@ -721,18 +725,6 @@
    ],
    "changed": false
   },
-  "mizensir": {
-   "src": "https://mizensir.com/products/bright-wood-eau-de-parfum.json",
-   "product": "BRIGHT WOOD | Eau de parfum",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 193,
-     "available": null
-    }
-   ],
-   "changed": true
-  },
   "korres": {
    "src": "https://korres.com/products/mini-eau-de-parfum-aegean-bronze-10ml.json",
    "error": 404
@@ -748,10 +740,6 @@
     }
    ],
    "changed": false
-  },
-  "perfumehead": {
-   "src": "https://perfumehead.com/products/reine-des-anges.json",
-   "error": 404
   },
   "wick-fragrances": {
    "src": "https://wickfragrances.com/products/eau-de-parfum-sugar-hyde-50-ml.json",
@@ -792,31 +780,13 @@
    ],
    "changed": false
   },
+  "perfumehead": {
+   "src": "https://perfumehead.com/products/reine-des-anges.json",
+   "error": 404
+  },
   "sana-jardin": {
    "src": "https://sanajardin.com/products/nubian-musk.json",
    "error": 404
-  },
-  "ds-and-durga": {
-   "src": "https://dsanddurga.com/products/pistachio.json",
-   "product": "Pistachio",
-   "variants": [
-    {
-     "title": "50 mL",
-     "price": 225,
-     "available": null
-    },
-    {
-     "title": "100 mL",
-     "price": 300,
-     "available": null
-    },
-    {
-     "title": "10 mL",
-     "price": 80,
-     "available": null
-    }
-   ],
-   "changed": false
   },
   "kayali": {
    "src": "https://kayali.com/products/yum-vanilla-cupcake-108.json",
@@ -850,13 +820,23 @@
    ],
    "changed": false
   },
-  "floraiku": {
-   "src": "https://floraiku.com/products/one-umbrella-for-two-eau-de-parfum-10ml-v2.json",
-   "product": "One Umbrella For Two",
+  "ds-and-durga": {
+   "src": "https://dsanddurga.com/products/pistachio.json",
+   "product": "Pistachio",
    "variants": [
     {
-     "title": "10ml",
-     "price": 60,
+     "title": "50 mL",
+     "price": 225,
+     "available": null
+    },
+    {
+     "title": "100 mL",
+     "price": 300,
+     "available": null
+    },
+    {
+     "title": "10 mL",
+     "price": 80,
      "available": null
     }
    ],
@@ -874,6 +854,35 @@
     {
      "title": "30ml",
      "price": 105,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "floraiku": {
+   "src": "https://floraiku.com/products/one-umbrella-for-two-eau-de-parfum-10ml-v2.json",
+   "product": "One Umbrella For Two",
+   "variants": [
+    {
+     "title": "10ml",
+     "price": 60,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "27-87": {
+   "src": "https://2787perfumes.com/products/hakuna-matata.json",
+   "product": "HAKUNA MATATA",
+   "variants": [
+    {
+     "title": "87ml",
+     "price": 230,
+     "available": null
+    },
+    {
+     "title": "27ml",
+     "price": 115,
      "available": null
     }
    ],
@@ -925,45 +934,28 @@
    ],
    "changed": false
   },
-  "27-87": {
-   "src": "https://2787perfumes.com/products/hakuna-matata.json",
-   "product": "HAKUNA MATATA",
-   "variants": [
-    {
-     "title": "87ml",
-     "price": 230,
-     "available": null
-    },
-    {
-     "title": "27ml",
-     "price": 115,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
   "sultan-pasha": {
    "src": "https://sultanpashaattars.com/products/shirin-chai.json",
    "product": "Shirin Chai",
    "variants": [
     {
      "title": "3ml",
-     "price": 327.42,
+     "price": 325.7,
      "available": null
     },
     {
      "title": "1ml",
-     "price": 115.25,
+     "price": 114.65,
      "available": null
     },
     {
      "title": "6ml",
-     "price": 589.36,
+     "price": 586.25,
      "available": null
     },
     {
      "title": "12ml",
-     "price": 982.26,
+     "price": 977.09,
      "available": null
     }
    ],
@@ -1075,6 +1067,18 @@
    ],
    "changed": false
   },
+  "meleg-perfumes": {
+   "src": "https://melegperfumes.com/products/celebrate-life-bottle-temple-of-horus-50ml.json",
+   "product": "Temple of Horus 50ml",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": 141.92,
+     "available": null
+    }
+   ],
+   "changed": true
+  },
   "lvnea": {
    "src": "https://www.lvnea.com/products/ghost-pine-eau-de-parfum.json",
    "product": "GHOST PINE | Eau de Parfum - pine needles and old growth forests",
@@ -1091,18 +1095,6 @@
     }
    ],
    "changed": false
-  },
-  "meleg-perfumes": {
-   "src": "https://melegperfumes.com/products/celebrate-life-bottle-temple-of-horus-50ml.json",
-   "product": "Temple of Horus 50ml",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 141.4,
-     "available": null
-    }
-   ],
-   "changed": true
   },
   "le-falcone": {
    "src": "https://www.justmylook.com/products/le-falcone-bonita-pour-femme-eau-de-parfum-100ml.json",
@@ -1184,6 +1176,23 @@
    ],
    "changed": false
   },
+  "the-body-tale": {
+   "src": "https://thebodytale.com/products/soy-milk-extrait-de-parfum.json",
+   "product": "Soy Milk Extrait de Parfum",
+   "variants": [
+    {
+     "title": "30ml",
+     "price": 70,
+     "available": null
+    },
+    {
+     "title": "50ml",
+     "price": 105,
+     "available": null
+    }
+   ],
+   "changed": true
+  },
   "sarah-baker": {
    "src": "https://sarahbakerperfumes.com/products/year-xoxo.json",
    "product": "Year XOXO",
@@ -1194,20 +1203,15 @@
      "available": null
     }
    ],
-   "changed": true
+   "changed": false
   },
-  "the-body-tale": {
-   "src": "https://thebodytale.com/products/soy-milk-extrait-de-parfum.json",
-   "product": "Soy Milk Extrait de Parfum",
+  "kitschy": {
+   "src": "https://kitschybeauty.com/products/kitschy-aura-vanity-extrait-de-parfum-30ml.json",
+   "product": "Kitschy AURA Vanity Extrait de Parfum 30ml",
    "variants": [
     {
-     "title": "30ml",
-     "price": 60,
-     "available": null
-    },
-    {
-     "title": "50ml",
-     "price": 85,
+     "title": "Default Title",
+     "price": 169000,
      "available": null
     }
    ],
@@ -1235,23 +1239,7 @@
      "available": null
     }
    ],
-   "changed": true
-  },
-  "kitschy": {
-   "src": "https://kitschybeauty.com/products/kitschy-aura-vanity-extrait-de-parfum-30ml.json",
-   "product": "Kitschy AURA Vanity Extrait de Parfum 30ml",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 169000,
-     "available": null
-    }
-   ],
    "changed": false
-  },
-  "liquides-imaginaires": {
-   "src": "https://liquidesimaginaires.com/products/blanche-bete.json",
-   "error": 404
   },
   "belnu": {
    "src": "https://belnu.com/products/vanilla-boucle.json",
@@ -1260,30 +1248,6 @@
     {
      "title": "50 ML / 1.6 FL OZ",
      "price": 136,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "liberation-of-flowers": {
-   "src": "https://www.liberationofflowers.com/products/plot-twist.json",
-   "product": "PLOT TWIST",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 210,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "paragraf-parfums": {
-   "src": "https://paragrafparfums.com/products/the-morning-within.json",
-   "product": "The Morning Within",
-   "variants": [
-    {
-     "title": "50ml",
-     "price": 2500000,
      "available": null
     }
    ],
@@ -1301,6 +1265,22 @@
    ],
    "changed": false
   },
+  "liberation-of-flowers": {
+   "src": "https://www.liberationofflowers.com/products/plot-twist.json",
+   "product": "PLOT TWIST",
+   "variants": [
+    {
+     "title": "Default Title",
+     "price": 210,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "liquides-imaginaires": {
+   "src": "https://liquidesimaginaires.com/products/blanche-bete.json",
+   "error": 404
+  },
   "etre-parfums": {
    "src": "https://etreparfums.com/products/a-place-we-call-home.json",
    "product": "A Place We Call Home",
@@ -1308,6 +1288,18 @@
     {
      "title": "Default Title",
      "price": 489000,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "paragraf-parfums": {
+   "src": "https://paragrafparfums.com/products/the-morning-within.json",
+   "product": "The Morning Within",
+   "variants": [
+    {
+     "title": "50ml",
+     "price": 2500000,
      "available": null
     }
    ],
@@ -1337,6 +1329,35 @@
    ],
    "changed": false
   },
+  "dedcool": {
+   "src": "https://dedcool.com/products/mochi-milk-fragrance.json",
+   "product": "Mochi Milk Fragrance",
+   "variants": [
+    {
+     "title": "1.7 OZ",
+     "price": 90,
+     "available": null
+    }
+   ],
+   "changed": false
+  },
+  "fugazzi": {
+   "src": "https://fugazzifragrances.com/products/angel-dust.json",
+   "product": "Angel Dust",
+   "variants": [
+    {
+     "title": "50 ML",
+     "price": 125,
+     "available": null
+    },
+    {
+     "title": "100 ML",
+     "price": 175,
+     "available": null
+    }
+   ],
+   "changed": true
+  },
   "forward-perfume": {
    "src": "https://forwardperfume.com/products/pandan-silk-cream-l%E1%BB%A5c-d%E1%BB%A9a-thanh-khe.json",
    "product": "Pandan Silk Cream | Lục Dứa Thanh Khê",
@@ -1364,69 +1385,18 @@
    ],
    "changed": false
   },
-  "dedcool": {
-   "src": "https://dedcool.com/products/mochi-milk-fragrance.json",
-   "product": "Mochi Milk Fragrance",
-   "variants": [
-    {
-     "title": "1.7 OZ",
-     "price": 90,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
   "eau-so-dramatic": {
    "src": "https://www.eausodramatic.com/products/pure-silk-perfume.json",
    "product": "Pure Silk",
    "variants": [
     {
-     "title": "1.7 oz",
+     "title": "50 ml",
      "price": 899,
      "available": null
     },
     {
-     "title": "0.6 oz",
+     "title": "17.5 ml",
      "price": 399,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "fugazzi": {
-   "src": "https://fugazzifragrances.com/products/angel-dust.json",
-   "product": "Angel Dust",
-   "variants": [
-    {
-     "title": "50 ML",
-     "price": 125,
-     "available": null
-    },
-    {
-     "title": "100 ML",
-     "price": 175,
-     "available": null
-    },
-    {
-     "title": "8 ML",
-     "price": 39,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
-  "gabar": {
-   "src": "https://gabarworld.com/products/rise.json",
-   "product": "04 (NOLITA) Rise Eau De Parfum",
-   "variants": [
-    {
-     "title": "50ml",
-     "price": 171,
-     "available": null
-    },
-    {
-     "title": "2ml",
-     "price": 14,
      "available": null
     }
    ],
@@ -1438,11 +1408,28 @@
    "variants": [
     {
      "title": "Default Title",
-     "price": 1199,
+     "price": 999,
      "available": null
     }
    ],
-   "changed": false
+   "changed": true
+  },
+  "gabar": {
+   "src": "https://gabarworld.com/products/rise.json",
+   "product": "04 (NOLITA) Rise Eau De Parfum",
+   "variants": [
+    {
+     "title": "50ml",
+     "price": 170,
+     "available": null
+    },
+    {
+     "title": "2ml",
+     "price": 14,
+     "available": null
+    }
+   ],
+   "changed": true
   },
   "amouroud": {
    "src": "https://amouroud.com/products/apricot-nectar.json",
@@ -1455,6 +1442,23 @@
     }
    ],
    "changed": false
+  },
+  "aurra-london": {
+   "src": "https://aurralondon.com/products/gaze.json",
+   "product": "GAZE",
+   "variants": [
+    {
+     "title": "15ML",
+     "price": 85,
+     "available": null
+    },
+    {
+     "title": "3ML",
+     "price": 27,
+     "available": null
+    }
+   ],
+   "changed": true
   },
   "latelier-parfum": {
    "src": "https://latelierparfum.com/products/white-mirage-new.json",
@@ -1478,22 +1482,17 @@
    ],
    "changed": false
   },
-  "aurra-london": {
-   "src": "https://aurralondon.com/products/gaze.json",
-   "product": "GAZE",
+  "maison-mataha": {
+   "src": "https://maisonmataha.com/products/printemps-blanc.json",
+   "product": "Printemps Blanc",
    "variants": [
     {
-     "title": "15ML",
-     "price": 86,
-     "available": null
-    },
-    {
-     "title": "3ML",
-     "price": 27,
+     "title": "Default Title",
+     "price": 190,
      "available": null
     }
    ],
-   "changed": true
+   "changed": false
   },
   "muse-beauty": {
    "src": "https://www.musebeauty.in/products/angel-dust.json",
@@ -1512,18 +1511,6 @@
    ],
    "changed": false
   },
-  "maison-mataha": {
-   "src": "https://maisonmataha.com/products/printemps-blanc.json",
-   "product": "Printemps Blanc",
-   "variants": [
-    {
-     "title": "Default Title",
-     "price": 190,
-     "available": null
-    }
-   ],
-   "changed": false
-  },
   "oaken-lab": {
    "src": "https://oakenlab.com/products/eau-de-parfume-temple-moss-50ml.json",
    "product": "Eau De Parfum - Temple Moss - 50ml",
@@ -1536,22 +1523,17 @@
    ],
    "changed": false
   },
-  "zhufu": {
-   "src": "https://ministryofscent.com/products/aged-pu-er-tea.json",
-   "product": "Aged Pu-er Tea",
+  "lydeen": {
+   "src": "https://lydeenparfums.com/products/horsika-blue-edp.json",
+   "product": "HORSIKA BLUE - EDP",
    "variants": [
     {
-     "title": "15ml Eau de Parfum",
-     "price": 120,
-     "available": null
-    },
-    {
-     "title": "2ml Spray Sample",
-     "price": 7,
+     "title": "30ML",
+     "price": 792,
      "available": null
     }
    ],
-   "changed": false
+   "changed": true
   },
   "zhiwuzhi": {
    "src": "https://bloomperfume.co.uk/products/distant-hills-in-silence.json",
@@ -1595,17 +1577,22 @@
    ],
    "changed": false
   },
-  "lydeen": {
-   "src": "https://lydeenparfums.com/products/horsika-blue-edp.json",
-   "product": "HORSIKA BLUE - EDP",
+  "zhufu": {
+   "src": "https://ministryofscent.com/products/aged-pu-er-tea.json",
+   "product": "Aged Pu-er Tea",
    "variants": [
     {
-     "title": "30ML",
-     "price": 798,
+     "title": "15ml Eau de Parfum",
+     "price": 120,
+     "available": null
+    },
+    {
+     "title": "2ml Spray Sample",
+     "price": 7,
      "available": null
     }
    ],
-   "changed": true
+   "changed": false
   },
   "nostos": {
    "src": "https://www.luckyscent.com/products/shiver-by-nostos.json",
