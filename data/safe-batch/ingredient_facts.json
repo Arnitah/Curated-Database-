@@ -3969,7 +3969,7 @@
   ]
  },
  "olive": {
-  "listings": 18,
+  "listings": 19,
   "suppliers": [
    "aromantic",
    "formulator_sample_shop",
@@ -3978,9 +3978,9 @@
   ],
   "use_pct": [
    1,
-   6.25
+   7.5
   ],
-  "use_n": 14,
+  "use_n": 15,
   "ph": [
    3,
    12
@@ -3993,7 +3993,7 @@
    },
    {
     "s": "formulator_sample_shop",
-    "u": "https://formulatorsampleshop.com/products/fss-olive-leaf-extract-pf"
+    "u": "https://formulatorsampleshop.com/products/ecosil"
    },
    {
     "s": "lotioncrafter",
