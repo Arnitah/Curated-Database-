@@ -1108,20 +1108,15 @@
   ]
  },
  "carnauba": {
-  "listings": 2,
+  "listings": 1,
   "suppliers": [
-   "formulator_sample_shop",
-   "lotioncrafter"
+   "formulator_sample_shop"
   ],
   "shelf_months": 12,
   "links": [
    {
     "s": "formulator_sample_shop",
     "u": "https://formulatorsampleshop.com/products/fss-carnauba-wax"
-   },
-   {
-    "s": "lotioncrafter",
-    "u": "https://lotioncrafter.com/products/carnauba-wax"
    }
   ]
  },

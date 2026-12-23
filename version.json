@@ -1,6 +1,6 @@
 {
-  "version": 206,
-  "updated_at": "2026-12-22T18:00:28.326Z",
+  "version": 207,
+  "updated_at": "2026-12-23T17:56:47.636Z",
   "datasets": {
     "clay/clays": {
       "count": 5,
@@ -148,9 +148,9 @@
     },
     "safe-batch/ingredient_facts": {
       "count": 291,
-      "bytes": 101366,
-      "hash": "0daf54c3939e",
-      "updated_at": "2026-12-22T18:00:28.326Z"
+      "bytes": 101250,
+      "hash": "f4870dc52852",
+      "updated_at": "2026-12-23T17:56:47.635Z"
     },
     "safe-batch/ingredients": {
       "count": 710,
