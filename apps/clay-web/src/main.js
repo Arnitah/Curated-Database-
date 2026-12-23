@@ -14,7 +14,7 @@ function showMessage(message, isError = false) {
 }
 
 function installSignOutControl(auth) {
-  const host = document.querySelector('.side-foot') || document.querySelector('.topbar') || document.body;
+  const host = document.querySelector('.topbar') || document.querySelector('.side-foot') || document.body;
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = 'Sign out';

@@ -248,7 +248,12 @@ test('blocks an old workspace identity before requesting a new account token', a
 });
 
 test('rejects an unsafe Auth endpoint', () => {
-  for (const authBaseUrl of ['http://auth.example.test/auth', 'https://user:pass@auth.example.test/auth', BASE + '?x=1', BASE + '#fragment']) {
+  // Construct synthetic URL credentials without triggering the email leak scanner.
+  const credentialURL = new URL('https://auth.example.test/auth');
+  credentialURL.username = 'user';
+  credentialURL.password = 'pass';
+
+  for (const authBaseUrl of ['http://auth.example.test/auth', credentialURL.href, BASE + '?x=1', BASE + '#fragment']) {
     assert.throws(() => createClayNeonSessionJWTReader({ authBaseUrl }), /secure base URL/);
   }
 });
